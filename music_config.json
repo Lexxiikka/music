@@ -1144,6 +1144,12 @@
     "icon": "sounds/icon__AnimeLamp__Класс_Превосходства.png",
     "round_icon": 30,
     "sound_multiplier": 0.2,
+    "spoiler": [
+      { "text": "Текст хороший, ", "glow": "#a5291a" },
+      { "text": "Но смысла в треке нет", "glow": "#a5291a" },
+      { "text": "© Kolofor", "glow": "#e38f62" }
+    ],
+    "spoiler_color": "#f5fcfc",
     "subtitles": {
       "4.84": { "text": "~ Пеленой скрыты мотивы....", "glow": "#9b2709" },
       "7.67": {
