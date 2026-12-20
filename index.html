@@ -2018,8 +2018,8 @@
     <div class="container">
         <div id="bg-container">
             <div id="bg-strip">
-                <video id="bg-video-1" class="bg-video" autoplay muted loop playsinline preload="auto"></video>
-                <video id="bg-video-2" class="bg-video" autoplay muted loop playsinline preload="auto"></video>
+                <video id="bg-video-1" class="bg-video" muted loop playsinline preload="auto"></video>
+                <video id="bg-video-2" class="bg-video" muted loop playsinline preload="auto"></video>
                 <div id="bg-seam"></div>
             </div>
         </div>
@@ -3603,6 +3603,21 @@
                 return clampVolume(targetVolume * multiplier);
             }
 
+            [bg1, bg2].forEach((v) => {
+                v.addEventListener('play', () => {
+                    if (!isPlaying) v.pause();
+                });
+            });
+
+            [audio1, audio2].forEach((a) => {
+                a.addEventListener('pause', () => {
+                    if (a === activeAudio && !a.ended && !isCrossfading) setBgPlayback(false);
+                });
+                a.addEventListener('play', () => {
+                    if (a === activeAudio && isPlaying) setBgPlayback(true);
+                });
+            });
+
             audio1.volume = 0;
             audio2.volume = 0;
             [audio1, audio2].forEach(a => a.addEventListener('error', () => {
@@ -4238,6 +4253,8 @@
                     isCrossfading = false;
                 }
 
+                if (readyJob) hideReadyToast();
+
                 isCrossfading = true;
                 currentTrackCoord = { col: coord.col, row: coord.row };
                 hasPlayedAnyTrack = true;
@@ -4319,6 +4336,8 @@
             let loadWarningDismissed = false;
             let pendingWarningMove = null;
             let readyJob = null;
+            let readyToastTimer = null;
+            const READY_TOAST_TIMEOUT_MS = 10000;
 
             function hasLoadJobFor(coord) {
                 for (const job of loadJobs) {
@@ -4387,9 +4406,13 @@
                 readyJob = { coord: { col: job.coord.col, row: job.coord.row } };
                 readyToastName.textContent = trackLabel(job.track);
                 readyToast.classList.add('visible');
+                clearTimeout(readyToastTimer);
+                readyToastTimer = setTimeout(hideReadyToast, READY_TOAST_TIMEOUT_MS);
             }
 
             function hideReadyToast() {
+                clearTimeout(readyToastTimer);
+                readyToastTimer = null;
                 readyToast.classList.remove('visible');
                 readyJob = null;
                 if (document.activeElement && readyToast.contains(document.activeElement)) {
