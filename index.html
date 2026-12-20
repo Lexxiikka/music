@@ -140,6 +140,7 @@
         }
 
         #creator-avatar-link {
+            position: relative;
             width: 58px;
             height: 58px;
             border-radius: 50%;
@@ -245,44 +246,269 @@
             }
         }
 
-        #creator-site-link {
-            width: 42px;
-            height: 42px;
-            flex-shrink: 0;
+        #creator-site-icon {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
             border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            border: 1.5px solid #000000;
+            background: #0b0612;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.22s ease, transform 0.22s ease;
+            pointer-events: none;
+        }
+
+        #creator-avatar-link:hover #creator-site-icon,
+        #creator-avatar-link:focus-visible #creator-site-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        #mini-player {
+            position: fixed;
+            bottom: 32px;
+            left: 50%;
+            transform: translate(-50%, 16px);
+            z-index: 29;
+            width: min(340px, 88vw);
+            padding: 14px 18px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            background: rgba(0, 0, 0, 0.74);
+            backdrop-filter: blur(10px);
+            border: 1px solid #7c00ff;
+            border-radius: 15px;
+            box-shadow:
+                0 -6px 18px -4px rgba(124, 0, 255, 0.55),
+                0 0 24px rgba(0, 0, 0, 0.55);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+        }
+
+        #mini-player.visible {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translate(-50%, 0);
+        }
+
+        .mini-player-label {
+            font-size: 12px;
+            letter-spacing: 0.6px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .mini-player-track {
+            max-width: 100%;
+            font-size: 16px;
+            font-weight: bold;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-shadow: 0 0 10px rgba(124, 0, 255, 0.7);
+        }
+
+        .mini-player-controls {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .mini-player-controls button {
+            width: 44px;
+            height: 44px;
+            padding: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: rgba(0, 0, 0, 0.68);
-            backdrop-filter: blur(10px);
-            border: 2px solid #000000;
-            box-shadow:
-                4px 4px 12px rgba(124, 0, 255, 0.75),
-                7px 7px 20px rgba(124, 0, 255, 0.35),
-                inset 0 0 8px rgba(0, 0, 0, 0.65);
-            transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
-            overflow: hidden;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s ease, filter 0.2s ease;
         }
 
-        #creator-site-link:hover {
+        .mini-player-controls button:hover {
             transform: scale(1.12);
-            box-shadow:
-                6px 6px 16px rgba(124, 0, 255, 0.9),
-                9px 9px 24px rgba(124, 0, 255, 0.45),
-                inset 0 0 8px rgba(0, 0, 0, 0.65);
-            filter: brightness(1.12);
+            filter: brightness(1.15);
         }
 
-        #creator-site-link.disabled {
-            pointer-events: none;
-            opacity: 0.5;
-        }
-
-        #creator-site-icon {
+        .mini-player-controls button svg {
             width: 100%;
             height: 100%;
-            object-fit: cover;
             display: block;
+        }
+
+        #mini-back-btn svg {
+            width: 30px;
+            height: 30px;
+        }
+
+        #load-warning {
+            position: fixed;
+            inset: 0;
+            z-index: 30;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.55);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        #load-warning.visible {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .load-warning-box {
+            width: min(440px, 90vw);
+            padding: 24px 26px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-align: center;
+            background: rgba(10, 4, 20, 0.92);
+            backdrop-filter: blur(10px);
+            border: 1px solid #7c00ff;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(124, 0, 255, 0.45), 0 0 24px rgba(0, 0, 0, 0.6);
+        }
+
+        #load-warning-title {
+            font-size: 19px;
+            font-weight: bold;
+            color: #ffffff;
+            line-height: 1.3;
+            word-break: break-word;
+        }
+
+        .load-warning-text {
+            font-size: 14px;
+            line-height: 1.45;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .load-warning-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .load-warning-actions button,
+        #track-ready-play {
+            font: inherit;
+            font-size: 14px;
+            color: #ffffff;
+            background: rgba(103, 100, 240, 0.18);
+            border: 1px solid #7c00ff;
+            border-radius: 999px;
+            padding: 9px 20px;
+            cursor: pointer;
+            transition: background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .load-warning-actions button:hover,
+        #track-ready-play:hover {
+            background: rgba(124, 0, 255, 0.4);
+            box-shadow: 0 0 14px rgba(124, 0, 255, 0.6);
+        }
+
+        #track-ready-toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translate(-50%, -16px);
+            z-index: 10000;
+            max-width: min(580px, 92vw);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 10px 12px 10px 20px;
+            background: rgba(0, 0, 0, 0.84);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 210, 85, 0.65);
+            border-radius: 15px;
+            color: #ffffff;
+            box-shadow:
+                0 6px 18px -4px rgba(0, 210, 85, 0.55),
+                0 0 24px rgba(0, 0, 0, 0.55);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+        }
+
+        #track-ready-toast.visible {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translate(-50%, 0);
+        }
+
+        .track-ready-text {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .track-ready-title {
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        #track-ready-name {
+            font-size: 15px;
+            font-weight: bold;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        #track-ready-play {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 18px 5px 6px;
+        }
+
+        #track-ready-play svg {
+            width: 32px;
+            height: 32px;
+            display: block;
+        }
+
+        #track-ready-close {
+            flex-shrink: 0;
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+            opacity: 0.6;
+        }
+
+        #track-ready-close:hover {
+            opacity: 1;
         }
 
         #bg-container {
@@ -633,8 +859,7 @@
             pointer-events: none;
         }
 
-        .track-card.active .track-load-box.visible,
-        .track-card.is-active .track-load-box.visible {
+        .track-card .track-load-box.visible {
             opacity: 1;
             transform: translateY(0);
         }
@@ -1677,6 +1902,7 @@
             <div class="creator-normal-content" id="creator-normal-content">
                 <a id="creator-avatar-link" href="#" target="_self" rel="noopener noreferrer" title="Сайт создателя" aria-label="Сайт создателя">
                     <img id="creator-avatar" src="assets/creator.png" alt="Аватар создателя">
+                    <img id="creator-site-icon" src="assets/creator_site_icon.png" alt="" aria-hidden="true">
                 </a>
                 <div class="creator-text-block">
                     <div id="creator-top-text"></div>
@@ -1686,9 +1912,6 @@
             </div>
             <div id="creator-spoiler-text" class="hidden" aria-live="polite"></div>
         </div>
-        <a id="creator-site-link" href="#" target="_self" rel="noopener noreferrer" title="Сайт создателя" aria-label="Сайт создателя">
-            <img id="creator-site-icon" src="assets/creator_site_icon.png" alt="Сайт создателя">
-        </a>
     </div>
 
     <div id="intro-bg" aria-hidden="true"></div>
@@ -1714,6 +1937,78 @@
         <div id="track-carousel-viewport">
             <div id="track-carousel-rail"></div>
         </div>
+    </div>
+
+    <div id="mini-player" role="region" aria-label="Текущий трек">
+        <div class="mini-player-label" id="mini-player-label">Сейчас играет</div>
+        <div class="mini-player-track" id="mini-player-track">—</div>
+        <div class="mini-player-controls">
+            <button id="mini-back-btn" type="button" title="Вернуться к плееру" aria-label="Вернуться к плееру">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M9.5 4L4 9.5L9.5 15" stroke="url(#player-icon-grad)" stroke-width="2.4"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M4 9.5H14.5C17.8 9.5 20.5 12.2 20.5 15.5C20.5 18.8 17.8 21 14.5 21H10"
+                        stroke="url(#player-icon-grad)" stroke-width="2.4" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>
+            <button id="mini-play-btn" type="button" title="Пауза" aria-label="Пауза / Воспроизведение">
+                <svg id="mini-icon-pause" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+                    <defs>
+                        <mask id="mini-pause-cutout">
+                            <rect width="56" height="56" fill="white" />
+                            <rect x="20" y="18" width="5.5" height="20" rx="2.75" fill="black" />
+                            <rect x="30.5" y="18" width="5.5" height="20" rx="2.75" fill="black" />
+                        </mask>
+                    </defs>
+                    <circle cx="28" cy="28" r="25" fill="url(#pause-btn-grad)" mask="url(#mini-pause-cutout)" />
+                </svg>
+                <svg id="mini-icon-play" class="hidden" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+                    <defs>
+                        <mask id="mini-play-cutout">
+                            <rect width="56" height="56" fill="white" />
+                            <path
+                                d="M23 18.5C23 17.3 24.3 16.6 25.3 17.2L38.2 25.7C39.1 26.3 39.1 27.7 38.2 28.3L25.3 36.8C24.3 37.4 23 36.7 23 35.5V18.5Z"
+                                fill="black" />
+                        </mask>
+                    </defs>
+                    <circle cx="28" cy="28" r="25" fill="url(#pause-btn-grad)" mask="url(#mini-play-cutout)" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div id="load-warning" role="alertdialog" aria-modal="true" aria-labelledby="load-warning-title">
+        <div class="load-warning-box">
+            <div id="load-warning-title">Идет загрузка трека</div>
+            <div class="load-warning-text">При переходе на другой трек загрузка не прекратится, но воспроизведение не будет запущено автоматически.</div>
+            <div class="load-warning-actions">
+                <button type="button" id="load-warning-wait">Подождать загрузку</button>
+                <button type="button" id="load-warning-dismiss">Убрать предупреждение</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="track-ready-toast" role="status" aria-live="polite">
+        <div class="track-ready-text">
+            <div class="track-ready-title">Трек загружен</div>
+            <div id="track-ready-name"></div>
+        </div>
+        <button type="button" id="track-ready-play">
+            <svg viewBox="0 0 56 56" fill="none" aria-hidden="true">
+                <defs>
+                    <mask id="ready-play-cutout">
+                        <rect width="56" height="56" fill="white" />
+                        <path
+                            d="M23 18.5C23 17.3 24.3 16.6 25.3 17.2L38.2 25.7C39.1 26.3 39.1 27.7 38.2 28.3L25.3 36.8C24.3 37.4 23 36.7 23 35.5V18.5Z"
+                            fill="black" />
+                    </mask>
+                </defs>
+                <circle cx="28" cy="28" r="25" fill="url(#pause-btn-grad)" mask="url(#ready-play-cutout)" />
+            </svg>
+            <span>Воспроизвести</span>
+        </button>
+        <button type="button" id="track-ready-close" aria-label="Закрыть уведомление">&times;</button>
     </div>
 
     <div id="preload-toast" role="status" aria-live="polite">
@@ -2318,7 +2613,6 @@
             const topEl = document.getElementById('creator-top-text');
             const nameEl = document.getElementById('creator-name');
             const lowerEl = document.getElementById('creator-lower-text');
-            const linkEl = document.getElementById('creator-site-link');
             const avatarLinkEl = document.getElementById('creator-avatar-link');
 
             const data = info || {};
@@ -2327,7 +2621,7 @@
             setupRotatingCreatorText(lowerEl, data.lower_text);
 
             const rawLink = typeof data.creator_link === 'string' ? data.creator_link.trim() : '';
-            [linkEl, avatarLinkEl].forEach((anchor) => {
+            [avatarLinkEl].forEach((anchor) => {
                 if (!anchor) return;
                 if (rawLink) {
                     anchor.href = rawLink;
@@ -2423,7 +2717,6 @@
             const creatorNormalContent = document.getElementById('creator-normal-content');
             const creatorSpoilerTextEl = document.getElementById('creator-spoiler-text');
             const creatorAvatar = document.getElementById('creator-avatar');
-            const creatorSiteLink = document.getElementById('creator-site-link');
             const creatorSiteIcon = document.getElementById('creator-site-icon');
             const startScreen = document.getElementById('start-screen');
             const trackSelectorScreen = document.getElementById('track-selector-screen');
@@ -2435,6 +2728,22 @@
             const menuBtn = document.getElementById('menu-btn');
             const preloadToast = document.getElementById('preload-toast');
             const preloadToastText = document.getElementById('preload-toast-text');
+
+            const miniPlayer = document.getElementById('mini-player');
+            const miniPlayerLabel = document.getElementById('mini-player-label');
+            const miniPlayerTrack = document.getElementById('mini-player-track');
+            const miniBackBtn = document.getElementById('mini-back-btn');
+            const miniPlayBtn = document.getElementById('mini-play-btn');
+            const miniIconPause = document.getElementById('mini-icon-pause');
+            const miniIconPlay = document.getElementById('mini-icon-play');
+            const loadWarningEl = document.getElementById('load-warning');
+            const loadWarningTitle = document.getElementById('load-warning-title');
+            const loadWarningWaitBtn = document.getElementById('load-warning-wait');
+            const loadWarningDismissBtn = document.getElementById('load-warning-dismiss');
+            const readyToast = document.getElementById('track-ready-toast');
+            const readyToastName = document.getElementById('track-ready-name');
+            const readyToastPlayBtn = document.getElementById('track-ready-play');
+            const readyToastCloseBtn = document.getElementById('track-ready-close');
 
             const iconPauseEl = document.getElementById('icon-pause');
             const iconPlayEl = document.getElementById('icon-play');
@@ -2459,20 +2768,6 @@
             const debugReplaySpoilerBtn = document.getElementById('debug-replay-spoiler-btn');
             const debugShowSecretsBtn = document.getElementById('debug-show-secrets-btn');
             const debugHideSecretsBtn = document.getElementById('debug-hide-secrets-btn');
-
-            function syncSiteIconSize() {
-                const badgeHeight = creatorBadge.offsetHeight;
-                if (badgeHeight > 0) {
-                    const halfSize = Math.round(badgeHeight * 0.5);
-                    creatorSiteLink.style.width = `${halfSize}px`;
-                    creatorSiteLink.style.height = `${halfSize}px`;
-                }
-            }
-
-            if (typeof ResizeObserver !== 'undefined') {
-                const badgeResizeObserver = new ResizeObserver(() => syncSiteIconSize());
-                badgeResizeObserver.observe(creatorBadge);
-            }
 
             (function initAvatarShadowOrbit() {
                 const DEFAULT_ANGLE = Math.PI / 4;
@@ -2735,7 +3030,6 @@
                     creatorNormalContent.classList.remove('hidden');
                     creatorNormalContent.style.opacity = '';
                     creatorNormalContent.style.transform = '';
-                    syncSiteIconSize();
                     return;
                 }
 
@@ -2756,7 +3050,6 @@
 
                         regenerateCreatorRotatingTexts();
                         creatorNormalContent.classList.remove('hidden');
-                        syncSiteIconSize();
                         gsap.fromTo(
                             creatorNormalContent,
                             { opacity: 0, scale: 0.94 },
@@ -2782,8 +3075,13 @@
                 const sessionId = ++spoilerState.sessionId;
 
                 if (!hasTrackSpoiler(track)) {
-                    if (spoilerState.active) {
-                        finishCreatorSpoiler();
+                    const badgeIsStuck = spoilerState.active
+                        || creatorBadge.classList.contains('spoiler-active')
+                        || creatorNormalContent.classList.contains('hidden')
+                        || !creatorSpoilerTextEl.classList.contains('hidden');
+                    if (badgeIsStuck) {
+                        spoilerState.active = true;
+                        finishCreatorSpoiler(true);
                     }
                     return;
                 }
@@ -2905,6 +3203,7 @@
                     iconPauseEl.classList.remove('hidden');
                     playPauseBtn.title = 'Пауза';
                 }
+                syncMiniPlayer();
             }
 
             function syncVolumeSliderFill(val) {
@@ -3472,7 +3771,7 @@
                         const isActive = (c === clampedCol && r === clampedRow);
                         node.cardRef.card.classList.toggle('active', isActive);
                         node.cardRef.card.classList.toggle('is-active', isActive);
-                        if (!isActive && !loadingTrack) {
+                        if (!isActive && !hasLoadJobFor({ col: c, row: r })) {
                             clearCardLoadProgress({ col: c, row: r });
                         }
                     });
@@ -3508,10 +3807,16 @@
                     return;
                 }
 
-                if (loadingTrack) {
-                    loadToken++;
-                    loadingTrack = false;
-                    clearCardLoadProgress(activeSelectorCoord);
+                if (selectorOpen) {
+                    if (isLoadWarningOpen()) return;
+                    const dest = { col: clampedCol, row: clampedRow };
+                    if (activeLoad && !activeLoad.detached && !isSameCoord(dest, activeLoad.coord)) {
+                        if (!loadWarningDismissed) {
+                            showLoadWarning(dest);
+                            return;
+                        }
+                        detachActiveLoad();
+                    }
                 }
 
                 activeSelectorCoord = { col: clampedCol, row: clampedRow };
@@ -3546,12 +3851,15 @@
                 trackSelectorScreen.classList.remove('selector-hidden');
                 musicPlayerPanel.classList.add('hidden');
                 requestAnimationFrame(() => updateCarouselPosition(false));
+                syncMiniPlayer();
             }
 
             function closeTrackSelector() {
                 selectorOpen = false;
                 trackSelectorScreen.classList.add('selector-hidden');
                 musicPlayerPanel.classList.remove('hidden');
+                hideLoadWarning();
+                syncMiniPlayer();
             }
 
             let wheelAccum = 0;
@@ -3577,14 +3885,13 @@
 
             window.addEventListener('resize', () => {
                 if (selectorOpen) updateCarouselPosition(false);
-                syncSiteIconSize();
                 if (parsedSubtitles.length && isPlaying) {
                     renderSubtitlesFrame(true);
                 }
             });
 
             menuBtn.addEventListener('click', () => {
-                openTrackSelector(currentTrackCoord);
+                openTrackSelector(activeLoad && !activeLoad.detached ? activeLoad.coord : currentTrackCoord);
             });
 
             async function handleActiveCardActivate(coord) {
@@ -4007,14 +4314,134 @@
                 }
             }
 
+            let activeLoad = null;
+            const loadJobs = new Set();
+            let loadWarningDismissed = false;
+            let pendingWarningMove = null;
+            let readyJob = null;
+
+            function hasLoadJobFor(coord) {
+                for (const job of loadJobs) {
+                    if (isSameCoord(job.coord, coord)) return true;
+                }
+                return false;
+            }
+
+            function trackLabel(track) {
+                if (!track) return '';
+                return [track.title || 'Без названия', track.artist].filter(Boolean).join(' - ');
+            }
+
+            function cancelLoadJob(job) {
+                job.cancelled = true;
+                loadJobs.delete(job);
+                if (activeLoad === job) {
+                    activeLoad = null;
+                    loadingTrack = false;
+                    hideLoadWarning();
+                }
+                if (!hasLoadJobFor(job.coord)) clearCardLoadProgress(job.coord);
+            }
+
+            function detachActiveLoad() {
+                if (!activeLoad) return;
+                activeLoad.detached = true;
+                activeLoad = null;
+                loadingTrack = false;
+                hidePlayerLoadBar();
+            }
+
+            function isLoadWarningOpen() {
+                return loadWarningEl.classList.contains('visible');
+            }
+
+            function showLoadWarning(destCoord) {
+                if (!activeLoad) return;
+                pendingWarningMove = destCoord;
+                const title = activeLoad.track && activeLoad.track.title;
+                loadWarningTitle.textContent = title ? `Идет загрузка трека «${title}»` : 'Идет загрузка трека';
+                loadWarningEl.classList.add('visible');
+                loadWarningWaitBtn.focus();
+            }
+
+            function hideLoadWarning() {
+                loadWarningEl.classList.remove('visible');
+                pendingWarningMove = null;
+                if (document.activeElement && loadWarningEl.contains(document.activeElement)) {
+                    document.activeElement.blur();
+                }
+            }
+
+            loadWarningWaitBtn.addEventListener('click', hideLoadWarning);
+            loadWarningDismissBtn.addEventListener('click', () => {
+                const dest = pendingWarningMove;
+                loadWarningDismissed = true;
+                hideLoadWarning();
+                if (dest) {
+                    detachActiveLoad();
+                    setSelectorCoord(dest, true);
+                }
+            });
+
+            function showReadyToast(job) {
+                readyJob = { coord: { col: job.coord.col, row: job.coord.row } };
+                readyToastName.textContent = trackLabel(job.track);
+                readyToast.classList.add('visible');
+            }
+
+            function hideReadyToast() {
+                readyToast.classList.remove('visible');
+                readyJob = null;
+                if (document.activeElement && readyToast.contains(document.activeElement)) {
+                    document.activeElement.blur();
+                }
+            }
+
+            readyToastCloseBtn.addEventListener('click', hideReadyToast);
+            readyToastPlayBtn.addEventListener('click', () => {
+                const job = readyJob;
+                hideReadyToast();
+                if (!job) return;
+                const c = job.coord;
+                const dir = (c.col < currentTrackCoord.col || (c.col === currentTrackCoord.col && c.row < currentTrackCoord.row))
+                    ? 'prev'
+                    : 'next';
+                switchToTrack(c, { direction: dir });
+            });
+
+            function syncMiniPlayer() {
+                const show = selectorOpen && hasPlayedAnyTrack;
+                miniPlayer.classList.toggle('visible', show);
+                if (!show) return;
+                const playingNow = isPlaying && !activeAudio.paused;
+                miniPlayerTrack.textContent = trackLabel(getCurrentTrack());
+                miniPlayerLabel.textContent = playingNow ? 'Сейчас играет' : 'На паузе';
+                miniIconPause.classList.toggle('hidden', !playingNow);
+                miniIconPlay.classList.toggle('hidden', playingNow);
+                miniPlayBtn.title = playingNow ? 'Пауза' : 'Воспроизвести';
+            }
+
+            miniBackBtn.addEventListener('click', () => {
+                miniBackBtn.blur();
+                closeTrackSelector();
+            });
+            miniPlayBtn.addEventListener('click', () => {
+                miniPlayBtn.blur();
+                togglePlayPause();
+            });
+
             async function switchToTrack(coord, { fromSelector = false, direction = 'next' } = {}) {
                 const node = getTrackNode(coord);
                 if (!node) return;
                 targetCoord = { col: coord.col, row: coord.row };
-                const myToken = ++loadToken;
-                loadingTrack = false;
+                ++loadToken;
+
+                if (activeLoad) cancelLoadJob(activeLoad);
+                Array.from(loadJobs).forEach((j) => {
+                    if (isSameCoord(j.coord, coord)) cancelLoadJob(j);
+                });
                 hidePlayerLoadBar();
-                clearCardLoadProgress(coord);
+                if (readyJob && isSameCoord(readyJob.coord, coord)) hideReadyToast();
                 updateNavTooltips(coord);
 
                 const track = node.track;
@@ -4034,32 +4461,40 @@
                         finishCreatorSpoiler();
                     }
 
+                    const job = {
+                        coord: { col: coord.col, row: coord.row },
+                        track,
+                        direction,
+                        detached: false,
+                        cancelled: false
+                    };
+                    activeLoad = job;
+                    loadJobs.add(job);
                     loadingTrack = true;
-                    const useCard = fromSelector || selectorOpen;
 
-                    if (useCard) {
-                        updateCardLoadProgress(coord, 0, 'Загрузка 0%');
-                    } else {
-                        showPlayerLoadBar(track);
-                    }
+                    updateCardLoadProgress(coord, 0, 'Загрузка 0%');
+                    showPlayerLoadBar(track);
 
                     await loadAssetsWithProgress(missing, (info) => {
-                        if (myToken !== loadToken) return;
-                        if (useCard) {
-                            updateCardLoadProgress(coord, info.known ? info.ratio : 0);
-                        } else {
-                            setPlayerLoadBar(info);
-                        }
+                        if (job.cancelled) return;
+                        updateCardLoadProgress(coord, info.known ? info.ratio : 0);
+                        if (!job.detached) setPlayerLoadBar(info);
                     });
 
-                    if (myToken !== loadToken) return;
+                    if (job.cancelled) return;
 
-                    loadingTrack = false;
-                    if (useCard) {
-                        clearCardLoadProgress(coord);
-                    } else {
-                        hidePlayerLoadBar();
+                    loadJobs.delete(job);
+                    clearCardLoadProgress(coord);
+
+                    if (job.detached) {
+                        if (needed.every(src => assetCache.has(src))) showReadyToast(job);
+                        return;
                     }
+
+                    activeLoad = null;
+                    loadingTrack = false;
+                    hideLoadWarning();
+                    hidePlayerLoadBar();
                 }
 
                 if (selectorOpen) {
@@ -4122,7 +4557,6 @@
                 document.body.classList.remove('site-pending');
                 setTimeout(() => introBg.remove(), 450);
                 creatorHud.classList.toggle('hidden', debugCreatorCheckbox.checked);
-                requestAnimationFrame(() => syncSiteIconSize());
                 if (trackColumns.length > 0) {
                     openTrackSelector({ col: 0, row: 0 });
                 } else {
@@ -4302,6 +4736,14 @@
                 }
 
                 if (miniConsoleInput.classList.contains('open')) {
+                    return;
+                }
+
+                if (isLoadWarningOpen()) {
+                    if (e.key === 'Escape') {
+                        e.preventDefault();
+                        hideLoadWarning();
+                    }
                     return;
                 }
 
