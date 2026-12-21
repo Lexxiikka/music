@@ -4070,10 +4070,12 @@
                 if (newIdx === activeSubIndex) return;
                 activeSubIndex = newIdx;
 
+                const isPause = newIdx >= 0 && !String(parsedSubtitles[newIdx].text).trim();
+
                 for (let i = 0; i < parsedSubtitles.length; i++) {
                     const el = parsedSubtitles[i].el;
-                    const isActive = (newIdx >= 0 && i === newIdx);
-                    const isNear = (newIdx >= 0 && Math.abs(i - newIdx) === 1);
+                    const isActive = (newIdx >= 0 && !isPause && i === newIdx);
+                    const isNear = (newIdx >= 0 && !isPause && Math.abs(i - newIdx) === 1);
                     const isPast = (newIdx >= 0 && i < newIdx);
 
                     el.classList.toggle('is-active', isActive);
