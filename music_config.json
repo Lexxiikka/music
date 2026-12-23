@@ -169,7 +169,7 @@
     "round_icon": 30,
     "sound_multiplier": 0.2,
     "spoiler": [
-      { "text": "Каждый день как новы выбор", "glow": "#ff4440" },
+      { "text": "Каждый день как новый выбор", "glow": "#ff4440" },
       { "text": "Которого не дано", "glow": "#0078d4" }
     ],
     "spoiler_color": "#ffb000",
