@@ -1848,6 +1848,63 @@
             }
         }
 
+        .player-top { gap: 14px; }
+        .player-controls { gap: 12px; }
+        .player-controls #more-btn { width: 38px; height: 38px; border: 1px solid rgba(159,70,167,.65); border-radius: 10px; background: rgba(124,0,255,.14); }
+        #more-btn svg { width: 24px; height: 24px; }
+        .q-pop { background: rgba(10,6,18,.95); border: 1px solid #7c00ff; border-radius: 14px; color: #fff; box-shadow: 0 0 22px rgba(124,0,255,.4); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s, transform .2s, visibility .2s; }
+        .q-pop.open { opacity: 1; visibility: visible; pointer-events: auto; }
+        #more-menu { position: absolute; right: 0; bottom: calc(100% + 10px); width: 300px; padding: 6px; z-index: 41; }
+        #more-menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; background: none; border: 0; border-radius: 9px; color: #fff; font-size: 14px; text-align: left; cursor: pointer; }
+        #more-menu button:hover { background: rgba(124,0,255,.28); }
+        #more-menu span { flex: 1; }
+        .q-ico { width: 22px; height: 22px; flex-shrink: 0; fill: none; stroke: #d38ee7; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+        button:hover > .q-ico, .q-ico:hover { stroke: #7c00ff; }
+        .toggle > .q-ico { stroke: #d38ee7; }
+        .toggle:hover > .q-ico { stroke: #6764f0; }
+        .toggle[aria-checked="true"] > .q-ico, .toggle[aria-expanded="true"] > .q-ico { stroke: #7c00ff; }
+        #more-btn svg { fill: #d38ee7; }
+        #more-btn:hover svg { fill: #6764f0; }
+        #more-btn[aria-expanded="true"] svg { fill: #7c00ff; }
+        #menu-btn:hover path, #mini-back-btn:hover path, #mm-back:hover path { stroke: #7c00ff; }
+        #prev-btn:hover path, #next-btn:hover path, .volume-icon:hover path[fill] { fill: #7c00ff; }
+        .volume-icon:hover path[stroke] { stroke: #7c00ff; }
+        #play-pause-btn:hover circle, #mini-play-btn:hover circle, #track-ready-play:hover circle, .track-play-badge svg:hover circle { fill: #7c00ff; }
+        #more-menu button[hidden] { display: none; }
+        .q-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+        .track-load-fill.done { background: #00d255; }
+        #queue-list .q-title, #queue-list .q-artist { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.35; }
+        #queue-list .q-title { color: #fff; }
+        #queue-list .q-artist { color: #e6e6e6; }
+        #queue-hint { font-size: 14px; text-align: center; color: #d38ee7; }
+        .q-check { visibility: hidden; }
+        [aria-checked="true"] .q-check { visibility: visible; }
+        #mode-toast { position: absolute; left: 50%; bottom: calc(100% + 12px); transform: translateX(-50%); width: max-content; max-width: 100%; padding: 8px 16px; font-size: 14px; cursor: pointer; z-index: 42; }
+        #player-load-label.visible ~ #mode-toast { bottom: calc(100% + 54px); }
+        #more-menu.open ~ #mode-toast { bottom: calc(100% + 290px); }
+        #queue-note { position: fixed; right: 24px; top: 57%; max-width: 300px; padding: 11px 16px; font-size: 14px; z-index: 33; cursor: pointer; }
+        #queue-btn { position: fixed; right: 24px; top: 68%; width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 31; }
+        #queue-btn .q-ico { width: 28px; height: 28px; }
+        #queue-panel { position: fixed; top: 16px; bottom: 16px; right: 16px; width: 340px; padding: 14px; display: flex; flex-direction: column; gap: 10px; z-index: 34; transform: translateX(24px); }
+        #queue-panel { opacity: 1; transform: translateX(calc(100% + 40px)); transition: transform .35s ease, visibility .35s; }
+        #queue-panel.open { transform: none; }
+        .q-actions { width: 64px; flex-shrink: 0; display: flex; justify-content: flex-end; gap: 4px; }
+        body.queue-open #queue-note, body.queue-open #queue-toast { top: auto; left: auto; right: 368px; bottom: 122px; max-width: 260px; transform: translateY(50%); }
+        body.queue-open:has(#queue-toast.open) #queue-note { bottom: 260px; }
+        body.queue-open #preload-toast { right: 368px; bottom: 16px; width: 260px; padding: 10px 14px; font-size: 13px; white-space: normal; }
+        .q-head { display: flex; justify-content: space-between; align-items: center; font-size: 18px; }
+        .q-btn { display: flex; padding: 4px; background: none; border: 0; cursor: pointer; }
+        #queue-list { list-style: none; overflow-y: auto; flex: 0 1 auto; display: flex; flex-direction: column; gap: 6px; }
+        #queue-list li { display: flex; align-items: center; gap: 10px; padding: 8px; border: 1px solid rgba(211,142,231,.3); border-radius: 10px; cursor: grab; }
+        #queue-list li.current { border-color: #7c00ff; background: rgba(103,100,240,.25); }
+        #queue-list li.dragging { border-color: #a97eea; }
+        .drag-arrow, #queue-list li.dragging .drag-grip { display: none; }
+        #queue-list li.dragging .drag-arrow { display: inline; stroke: #ff2d3f; }
+        #queue-list span { overflow-wrap: anywhere; font-size: 14px; }
+        #queue-toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); width: max-content; max-width: 92vw; padding: 10px 14px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; z-index: 10000; }
+        #queue-toast button { color: #fff; background: rgba(103,100,240,.18); border: 1px solid #7c00ff; border-radius: 99px; padding: 7px 14px; cursor: pointer; }
+        #queue-toast button:hover { background: rgba(124,0,255,.4); }
+
         @media (max-width: 700px) {
             * {
                 display: none;
@@ -2041,6 +2098,16 @@
                 <div id="player-load-fill"></div>
             </div>
 
+            <div id="more-menu" class="q-pop">
+                    <button type="button" id="mm-repeat" class="toggle" title="Повторять этот трек без перехода дальше" role="menuitemcheckbox"><svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3l3 3-3 3M4 11V9a3 3 0 013-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 01-3 3H4"/></svg><span>Повтор воспроизведения</span><svg class="q-ico q-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+                    <button type="button" id="mm-auto" class="toggle" title="Включать следующий трек после окончания текущего" role="menuitemcheckbox"><svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l10 7-10 7zM19 5v14"/></svg><span>Переход к следующему</span><svg class="q-ico q-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+                    <button type="button" id="mm-loop" class="toggle" role="menuitemcheckbox" title="После последнего трека начинать очередь заново" hidden><svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0113.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 01-13.7 5.6L4 15M4 20v-5h5"/></svg><span>Повтор очереди</span><svg class="q-ico q-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+                    <button type="button" id="mm-back" title="Открыть меню выбора треков" ><svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true" style="stroke:url(#player-icon-grad)"><path d="M9.5 4L4 9.5L9.5 15"/><path d="M4 9.5H14.5C17.8 9.5 20.5 12.2 20.5 15.5C20.5 18.8 17.8 21 14.5 21H10"/></svg><span>Вернуться к выбору музыки</span></button>
+                    <button type="button" id="mm-queue" class="toggle" title="Самому составлять порядок треков" ><svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12M3 12h12M3 18h8M18 14v7M14.5 17.5h7"/></svg><span>Включить свою очередь</span></button>
+                    <button type="button" id="mm-close" title="Закрыть это меню" ><svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Закрыть</span></button>
+            </div>
+            <div id="mode-toast" class="q-pop" role="status" title="Нажмите, чтобы убрать"></div>
+
             <div class="player-top">
                 <div class="player-left">
                     <div class="track-info">
@@ -2128,6 +2195,9 @@
                                 </svg>
                             </button>
                         </div>
+                        <button type="button" id="more-btn" title="Другие действия" aria-label="Другие действия" aria-expanded="false">
+                            <svg viewBox="0 0 24 24" fill="url(#player-icon-grad)" aria-hidden="true"><circle cx="5" cy="12" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="19" cy="12" r="2.3"/></svg>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -2139,6 +2209,23 @@
                 <span id="total-duration">0:00</span>
             </div>
         </div>
+    </div>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+        <linearGradient id="q-active-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#6764f0"/><stop offset="1" stop-color="#7c00ff"/></linearGradient>
+    </defs></svg>
+    <button type="button" id="queue-btn" class="q-pop toggle" title="Показать очередь треков" aria-label="Очередь треков" aria-expanded="false"><svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12M3 12h12M3 18h8M18 14v7M14.5 17.5h7"/></svg></button>
+    <div id="queue-note" class="q-pop" role="status" title="Нажмите, чтобы убрать"></div>
+    <aside id="queue-panel" class="q-pop" aria-label="Очередь треков">
+        <div class="q-head">Очередь<button type="button" class="q-btn" id="queue-close" title="Закрыть очередь"><svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <ul id="queue-list"></ul>
+        <p id="queue-hint" hidden>Вы можете добавить в очередь другие треки в меню</p>
+    </aside>
+    <div id="queue-toast" class="q-pop" role="status">
+        <span id="queue-toast-text"></span>
+        <button type="button" id="qt-play" title="Запустить этот трек, как только он загрузится">Воспроизвести сейчас</button>
+        <button type="button" id="qt-order"></button>
+        <button type="button" id="qt-close" title="Убрать уведомление">×</button>
     </div>
 
     <div id="debug-time-display">
@@ -2849,6 +2936,9 @@
 
             let currentTrackCoord = { col: 0, row: 0 };
             let targetCoord = { col: 0, row: 0 };
+            let playMode = 'auto';
+            let queueOn = false, queue = [], queuePos = -1, onCurrent = false;
+            let queueTarget = null, addFirst = false, queueUid = 0, loopQueue = false;
 
             function getCurrentTrack() {
                 const node = getTrackNode(currentTrackCoord);
@@ -3180,14 +3270,23 @@
 
             function updateNavTooltips(baseCoord = currentTrackCoord) {
                 if (!trackColumns.length) return;
-                const prevNode = getTrackNode(getPrevPlaybackCoord(baseCoord));
-                const nextNode = getTrackNode(getNextPlaybackCoord(baseCoord));
+                let prevNode, nextNode;
+                if (queueOn) {
+                    const t = queueTarget && isSameCoord(queueTarget.coord, baseCoord) ? queue.indexOf(queueTarget) : -1;
+                    const i = t >= 0 ? t : queuePos;
+                    const p = queue[t >= 0 || onCurrent ? i - 1 : i];
+                    prevNode = p && getTrackNode(p.coord);
+                    nextNode = queue[i + 1] && getTrackNode(queue[i + 1].coord);
+                } else {
+                    prevNode = getTrackNode(getPrevPlaybackCoord(baseCoord));
+                    nextNode = getTrackNode(getNextPlaybackCoord(baseCoord));
+                }
                 const prevTrack = prevNode ? prevNode.track : null;
                 const nextTrack = nextNode ? nextNode.track : null;
 
-                prevTooltipTitle.textContent = (prevTrack && prevTrack.title) || 'Без названия';
+                prevTooltipTitle.textContent = prevTrack ? prevTrack.title || 'Без названия' : 'Начало очереди';
                 prevTooltipArtist.textContent = (prevTrack && prevTrack.artist) || '';
-                nextTooltipTitle.textContent = (nextTrack && nextTrack.title) || 'Без названия';
+                nextTooltipTitle.textContent = nextTrack ? nextTrack.title || 'Без названия' : 'Конец очереди';
                 nextTooltipArtist.textContent = (nextTrack && nextTrack.artist) || '';
             }
             updateNavTooltips({ col: 0, row: 0 });
@@ -3203,6 +3302,12 @@
                     playPauseBtn.title = 'Пауза';
                 }
                 syncMiniPlayer();
+                document.querySelectorAll('#queue-list .q-toggle-play').forEach(paintPlayButton);
+            }
+
+            function paintPlayButton(btn) {
+                btn.title = isPlaying ? 'Пауза' : 'Воспроизвести';
+                btn.querySelector('path').setAttribute('d', isPlaying ? 'M8 5v14M16 5v14' : 'M7 5l12 7-12 7z');
             }
 
             function syncVolumeSliderFill(val) {
@@ -3557,7 +3662,9 @@
                 if (!activeAudio.duration || isNaN(activeAudio.duration)) return;
 
                 if (activeAudio.currentTime >= activeAudio.duration / 2) {
-                    const nextCoord = getNextPlaybackCoord(currentTrackCoord);
+                    if (playMode !== 'auto') return;
+                    const nextCoord = queueOn ? (queue[queuePos + 1] || (loopQueue && queue[0]))?.coord : getNextPlaybackCoord(currentTrackCoord);
+                    if (!nextCoord) return;
                     if (isSameCoord(nextCoord, currentTrackCoord)) return;
                     const key = `${nextCoord.col}:${nextCoord.row}`;
                     if (midpointPreloadTriggeredForKey === key) return;
@@ -3855,6 +3962,7 @@
             function openTrackSelector(focusCoord = currentTrackCoord) {
                 if (!trackColumns.length) return;
                 selectorOpen = true;
+                document.getElementById('more-menu').classList.remove('open');
                 const clampedCol = Math.max(0, Math.min(trackColumns.length - 1, focusCoord.col));
                 const maxVisibleRow = Math.max(0, getVisibleRowsCount(clampedCol) - 1);
                 const clampedRow = Math.max(0, Math.min(maxVisibleRow, focusCoord.row));
@@ -3909,6 +4017,7 @@
             });
 
             async function handleActiveCardActivate(coord) {
+                if (queueOn) { addToQueue(coord); return; }
                 if (loadingTrack) return;
 
                 if (hasPlayedAnyTrack && isSameCoord(currentTrackCoord, coord) && !isCrossfading) {
@@ -4259,6 +4368,7 @@
                 isCrossfading = true;
                 currentTrackCoord = { col: coord.col, row: coord.row };
                 hasPlayedAnyTrack = true;
+                syncQueue(coord);
                 midpointPreloadTriggeredForKey = null;
 
                 if (node.isNextTrack && !node.unlocked) {
@@ -4538,21 +4648,57 @@
                 crossfadeToTrack(coord, direction);
             }
 
+            function playQueued(item, direction) {
+                queueTarget = item;
+                switchToTrack(item.coord, { direction });
+            }
+
+            function stepQueue(step) {
+                const t = loadingTrack ? queue.indexOf(queueTarget) : -1;
+                const i = t >= 0 ? t : queuePos;
+                let n = i + step;
+                if (n < 0 || n >= queue.length) {
+                    n = (n + queue.length) % queue.length;
+                }
+                if (queue[n]) playQueued(queue[n], step > 0 ? 'next' : 'prev');
+            }
+
             function playNext() {
                 if (!trackColumns.length) return;
+                if (queueOn) return stepQueue(1);
                 const base = loadingTrack ? targetCoord : currentTrackCoord;
                 switchToTrack(getNextPlaybackCoord(base), { direction: 'next' });
             }
 
             function playPrev() {
                 if (!trackColumns.length) return;
+                if (queueOn) return stepQueue(-1);
                 const base = loadingTrack ? targetCoord : currentTrackCoord;
                 switchToTrack(getPrevPlaybackCoord(base), { direction: 'prev' });
             }
 
+            function stopAtEnd() {
+                isPlaying = false;
+                setPlayPauseIcon(true);
+                setPauseState(true);
+                updateSelectorBackgroundState();
+                stopSubsChecker(false);
+                finishCreatorSpoiler();
+            }
+
             function handleAudioEnded(e) {
-                if (!isCrossfading && !loadingTrack && e.target === activeAudio) {
+                if (isCrossfading || loadingTrack || e.target !== activeAudio) return;
+                if (playMode === 'repeat') {
+                    const audio = activeAudio, track = getCurrentTrack();
+                    audio.addEventListener('seeked', () => startCreatorSpoiler(track), { once: true });
+                    audio.currentTime = 0;
+                    audio.play().catch(() => { });
+                } else if (playMode === 'auto' && queueOn && (queue[queuePos + 1] || loopQueue)) {
+                    stepQueue(1);
+                } else if (playMode === 'auto' && !queueOn) {
                     playNext();
+                } else {
+                    stopAtEnd();
                 }
             }
             audio1.addEventListener('ended', handleAudioEnded);
@@ -4579,6 +4725,243 @@
                 syncVolumeSliderFill(targetVolume);
                 gsap.to(activeAudio, { volume: getEffectiveTrackVolume(), duration: 0.2 });
             });
+
+            const $ = (id) => document.getElementById(id);
+            const moreBtn = $('more-btn'), moreMenu = $('more-menu'), queueBtn = $('queue-btn');
+            const queuePanel = $('queue-panel'), queueList = $('queue-list'), queueToast = $('queue-toast');
+            const timers = {};
+            let lastAdded = null;
+
+            function flash(el, ms) {
+                clearTimeout(timers[el.id]);
+                el.classList.add('open');
+                timers[el.id] = setTimeout(() => el.classList.remove('open'), ms);
+            }
+            function showModeToast(text) { $('mode-toast').textContent = text; flash($('mode-toast'), 2000); }
+            function showQueueNote(text) { $('queue-note').textContent = text; flash($('queue-note'), 2000); }
+            ['mode-toast', 'queue-note'].forEach(id => $(id).addEventListener('click', () => $(id).classList.remove('open')));
+
+            function setMenu(open) {
+                moreMenu.classList.toggle('open', open);
+                moreBtn.setAttribute('aria-expanded', open);
+            }
+            function setPanel(open) {
+                queuePanel.classList.toggle('open', open);
+                document.body.classList.toggle('queue-open', open);
+                queueBtn.setAttribute('aria-expanded', open);
+                queueBtn.title = open ? 'Скрыть очередь треков' : 'Показать очередь треков';
+            }
+            function syncModeUI() {
+                $('mm-repeat').setAttribute('aria-checked', playMode === 'repeat');
+                $('mm-auto').setAttribute('aria-checked', playMode === 'auto');
+                $('mm-queue').setAttribute('aria-checked', queueOn);
+                $('mm-loop').setAttribute('aria-checked', loopQueue);
+                $('mm-loop').hidden = !queueOn;
+                $('mm-queue').querySelector('span').textContent = queueOn ? 'Выключить свою очередь' : 'Включить свою очередь';
+                $('mm-queue').title = queueOn ? 'Вернуться к обычному порядку треков' : 'Самому составлять порядок треков';
+            }
+            function toggleMode(mode, name) {
+                playMode = playMode === mode ? 'none' : mode;
+                if (playMode !== 'auto') loopQueue = false;
+                syncModeUI();
+                showModeToast(`${name}: ${playMode === mode ? 'включено' : 'выключено'}`);
+            }
+
+            function makeItem(coord) {
+                const item = { id: ++queueUid, coord: { col: coord.col, row: coord.row }, load: null, done: false };
+                const track = getTrackNode(coord).track;
+                const needed = [track.audio, track.bg].filter(Boolean);
+                if (needed.every(src => assetCache.has(src))) return item;
+                item.load = 0;
+                loadAssetsWithProgress(needed, (info) => {
+                    if (info.known) item.load = info.ratio;
+                    paintLoad(item);
+                }).then(() => {
+                    item.done = needed.every(src => assetCache.has(src));
+                    item.load = item.done ? 1 : null;
+                    paintLoad(item);
+                    setTimeout(() => { item.load = null; paintLoad(item); }, 1200);
+                });
+                return item;
+            }
+
+            function paintLoad(item) {
+                const bar = queueList.querySelector(`li[data-id="${item.id}"] .track-load-bar`);
+                if (!bar) return;
+                bar.hidden = item.load === null;
+                bar.firstChild.style.width = `${Math.round((item.load || 0) * 100)}%`;
+                bar.firstChild.classList.toggle('done', item.done);
+            }
+
+            const qIcon = (d) => `<svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+            const qButton = (cls, title, d) => `<button type="button" class="q-btn ${cls}" title="${title}" aria-label="${title}">${qIcon(d)}</button>`;
+
+            function removeItem(item) {
+                const i = queue.indexOf(item);
+                if (queueTarget === item) {
+                    if (activeLoad) cancelLoadJob(activeLoad);
+                    hidePlayerLoadBar();
+                    queueTarget = null;
+                }
+                if (i < queuePos) queuePos--;
+                queue.splice(i, 1);
+                renderQueue();
+            }
+
+            function moveItem(item, toStart) {
+                const from = queue.indexOf(item);
+                if (from < 0 || from === queuePos) return false;
+                queue.splice(from, 1);
+                if (from < queuePos) queuePos--;
+                queue.splice(toStart ? queuePos + 1 : queue.length, 0, item);
+                renderQueue();
+                return true;
+            }
+
+            function renderQueue() {
+                queueList.innerHTML = '';
+                queue.forEach((item, i) => {
+                    const li = document.createElement('li');
+                    li.draggable = true;
+                    li.dataset.id = item.id;
+                    li.title = 'Перетащите мышью, чтобы изменить порядок';
+                    const current = onCurrent && i === queuePos;
+                    li.classList.toggle('current', current);
+                    li.innerHTML = '<svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="drag-grip" d="M5 8h14M5 12h14M5 16h14"/><path class="drag-arrow" d="M4 12h15M13 6l6 6-6 6"/></svg>'
+                        + '<div class="q-info"><div><span class="q-title"></span><span class="q-artist"></span></div><div class="track-load-bar"><div class="track-load-fill"></div></div></div>'
+                        + '<div class="q-actions">'
+                        + (current
+                            ? qButton('q-toggle-play', '', '')
+                            : qButton('q-play', 'Воспроизвести этот трек', 'M7 5l12 7-12 7z')
+                                + qButton('q-del', 'Удалить из очереди', 'M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5'))
+                        + '</div>';
+                    const { title, artist } = getTrackNode(item.coord).track;
+                    li.querySelector('.q-title').textContent = li.querySelector('.q-title').title = title || 'Без названия';
+                    li.querySelector('.q-artist').textContent = li.querySelector('.q-artist').title = artist || '\u00a0';
+                    if (current) {
+                        const btn = li.querySelector('.q-toggle-play');
+                        paintPlayButton(btn);
+                        btn.addEventListener('click', () => { btn.blur(); togglePlayPause(); });
+                    } else {
+                        li.querySelector('.q-play').addEventListener('click', () => playQueued(item, i > queuePos ? 'next' : 'prev'));
+                        li.querySelector('.q-del').addEventListener('click', () => removeItem(item));
+                    }
+                    li.addEventListener('dragstart', (e) => {
+                        e.dataTransfer.setData('text/plain', item.id);
+                        requestAnimationFrame(() => li.classList.add('dragging'));
+                    });
+                    li.addEventListener('dragend', () => {
+                        const anchor = queue[queuePos];
+                        queue = [...queueList.children].map(el => queue.find(q => q.id === +el.dataset.id));
+                        queuePos = queue.indexOf(anchor);
+                        renderQueue();
+                    });
+                    queueList.appendChild(li);
+                    paintLoad(item);
+                });
+                $('queue-hint').hidden = queue.length !== 1;
+                updateNavTooltips(currentTrackCoord);
+            }
+
+            queueList.addEventListener('dragover', (e) => {
+                const dragged = queueList.querySelector('.dragging');
+                if (!dragged) return;
+                e.preventDefault();
+                const after = [...queueList.children].find(el => {
+                    const r = el.getBoundingClientRect();
+                    return el !== dragged && e.clientY < r.top + r.height / 2;
+                });
+                queueList.insertBefore(dragged, after || null);
+            });
+            queueList.addEventListener('drop', (e) => e.preventDefault());
+
+            function syncQueue(coord) {
+                if (!queueOn) return;
+                let i = queueTarget && isSameCoord(queueTarget.coord, coord) ? queue.indexOf(queueTarget) : -1;
+                queueTarget = null;
+                if (i < 0 && onCurrent && isSameCoord(queue[queuePos].coord, coord)) i = queuePos;
+                if (i < 0) { i = queuePos + 1; queue.splice(i, 0, makeItem(coord)); }
+                queuePos = i;
+                onCurrent = true;
+                queueMicrotask(renderQueue);
+            }
+
+            function toggleQueue() {
+                if (!queueOn && !hasPlayedAnyTrack) return;
+                queueOn = !queueOn;
+                queueTarget = null;
+                if (queueOn) {
+                    const next = { col: currentTrackCoord.col, row: currentTrackCoord.row + 1 };
+                    queue = [makeItem(currentTrackCoord)];
+                    if (playMode !== 'repeat' && getTrackNode(next)) queue.push(makeItem(next));
+                    queuePos = 0;
+                    onCurrent = true;
+                    playMode = 'auto';
+                } else {
+                    queue = [];
+                    loopQueue = false;
+                    setPanel(false);
+                    queueToast.classList.remove('open');
+                }
+                queueBtn.classList.toggle('open', queueOn);
+                syncModeUI();
+                renderQueue();
+                showQueueNote(queueOn ? 'Своя очередь включена' : 'Своя очередь выключена');
+            }
+
+            function showQueueToast(text) {
+                const order = $('qt-order');
+                order.textContent = addFirst ? 'Добавлять в конец' : 'Добавлять в начало';
+                order.title = addFirst ? 'Следующие песни ставить в конец очереди' : 'Следующие песни ставить сразу после текущей';
+                $('queue-toast-text').textContent = text;
+                hideReadyToast();
+                flash(queueToast, 6000);
+            }
+
+            function addToQueue(coord) {
+                lastAdded = makeItem(coord);
+                queue.splice(addFirst ? queuePos + 1 : queue.length, 0, lastAdded);
+                renderQueue();
+                showQueueToast(`Песня добавлена в ${addFirst ? 'начало' : 'конец'} очереди`);
+            }
+
+            $('qt-order').addEventListener('click', () => {
+                addFirst = !addFirst;
+                moveItem(lastAdded, addFirst);
+                showQueueToast(`Песни теперь будут добавляться в ${addFirst ? 'начало' : 'конец'} очереди`);
+            });
+            $('qt-play').addEventListener('click', () => {
+                queueToast.classList.remove('open');
+                if (moveItem(lastAdded, true)) playQueued(lastAdded, 'next');
+            });
+            $('qt-close').addEventListener('click', () => queueToast.classList.remove('open'));
+
+            moreBtn.addEventListener('click', () => { moreBtn.blur(); setMenu(!moreMenu.classList.contains('open')); });
+            $('mm-repeat').addEventListener('click', () => toggleMode('repeat', 'Повтор воспроизведения'));
+            $('mm-auto').addEventListener('click', () => toggleMode('auto', 'Переход к следующему'));
+            $('mm-loop').addEventListener('click', () => {
+                loopQueue = !loopQueue;
+                if (loopQueue) playMode = 'auto';
+                syncModeUI();
+                showModeToast(`Повтор очереди: ${loopQueue ? 'включено' : 'выключено'}`);
+            });
+            $('mm-back').addEventListener('click', () => { setMenu(false); menuBtn.click(); });
+            $('mm-queue').addEventListener('click', toggleQueue);
+            $('mm-close').addEventListener('click', () => setMenu(false));
+            moreMenu.addEventListener('click', (e) => e.target.closest('button')?.blur());
+            queueBtn.addEventListener('click', () => { queueBtn.blur(); setPanel(!queuePanel.classList.contains('open')); });
+            $('queue-close').addEventListener('click', () => setPanel(false));
+            document.addEventListener('pointerdown', (e) => {
+                if (!moreMenu.contains(e.target) && !moreBtn.contains(e.target)) setMenu(false);
+            }, true);
+            document.addEventListener('keydown', (e) => {
+                if (e.key !== 'Escape') return;
+                const menuOpen = moreMenu.classList.contains('open');
+                if (!menuOpen && !queuePanel.classList.contains('open')) return;
+                e.stopImmediatePropagation();
+                if (menuOpen) setMenu(false); else setPanel(false);
+            }, true);
+            syncModeUI();
 
             const debugCreatorCheckbox = document.getElementById('debug-creator-checkbox');
 
