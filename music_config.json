@@ -65,7 +65,23 @@
     "icon": "sounds/icon__mzlff__Ракушки_и_ракушки.png",
     "round_icon": 30,
     "sound_multiplier": 0.2,
-    "subtitles": "sounds/lrc/text__mzlff__Ракушки_и_ракушки.json"
+    "subtitles": "sounds/lrc/text__mzlff__Ракушки_и_ракушки.json",
+    "next_track": {
+      "title": "Буря, метель и мгла",
+      "artist": "Канги & mzlff & STED.D",
+      "audio": "sounds/music__Канги__Буря_метель_и_мгла.mp3",
+      "bg": "sounds/background__Канги__Буря_метель_и_мгла.mp4",
+      "icon": "sounds/icon__Канги__Буря_метель_и_мгла.png",
+      "round_icon": 30,
+      "sound_multiplier": 0.2,
+      "spoiler": [
+        { "text": "25 декабря,,", "glow": "#655095" },
+        { "text": "ничего не произошло.", "glow": "#655095" }
+      ],
+      "spoiler_color": "#655095",
+      "spoiler_delay": 4,
+      "subtitles": "sounds/lrc/text__Канги__Буря_метель_и_мгла.json"
+    }
   },
   {
     "title": "I Really Want to Stay at Your House",
