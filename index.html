@@ -2719,6 +2719,25 @@
             });
         }
 
+        // Если в subtitles указан путь, подменяет его содержимым файла с текстом
+        function loadLyrics() {
+            const tracks = trackColumns.flat().map(node => node.track)
+                .filter(track => typeof track.subtitles === 'string');
+            return Promise.all(tracks.map(async (track) => {
+                const path = track.subtitles;
+                try {
+                    const response = await fetch(path, { cache: 'no-cache' });
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    const lines = await response.json();
+                    if (!Array.isArray(lines)) throw new Error('ожидается массив [...]');
+                    track.subtitles = lines;
+                } catch (err) {
+                    track.subtitles = null;
+                    reportAsset(path, err.message);
+                }
+            }));
+        }
+
         async function loadMusicConfig() {
             try {
                 const response = await fetch('music_config.json', { cache: 'no-cache' });
@@ -2751,6 +2770,7 @@
                 applyCreatorBadgeConfig(creatorInfo);
                 musicList = tracksOnly;
                 buildTrackHierarchy(musicList);
+                await loadLyrics();
             } catch (err) {
                 console.error('[music_config] Ошибка загрузки music_config.json:', err);
                 showError('Не удалось загрузить music_config.json: ' + err.message);
