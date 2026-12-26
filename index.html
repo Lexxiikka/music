@@ -34,7 +34,7 @@
             overflow: hidden;
         }
 
-        body.site-pending .container > :not(#bg-container) {
+        body.site-pending .container> :not(#bg-container) {
             visibility: hidden;
         }
 
@@ -1146,7 +1146,7 @@
             font-size: 0.9em;
             color: rgba(255, 255, 255, 0.75);
             min-width: 38px;
-            font-variant-numeric: tabular-nums;            
+            font-variant-numeric: tabular-nums;
         }
 
         #current-time {
@@ -1436,24 +1436,20 @@
             overflow: hidden;
             opacity: 0;
             transition: opacity 0.45s ease;
-            -webkit-mask-image: linear-gradient(
-                to bottom,
-                transparent 0%,
-                rgba(0, 0, 0, 0.35) 15%,
-                #000 32%,
-                #000 68%,
-                rgba(0, 0, 0, 0.35) 85%,
-                transparent 100%
-            );
-            mask-image: linear-gradient(
-                to bottom,
-                transparent 0%,
-                rgba(0, 0, 0, 0.35) 15%,
-                #000 32%,
-                #000 68%,
-                rgba(0, 0, 0, 0.35) 85%,
-                transparent 100%
-            );
+            -webkit-mask-image: linear-gradient(to bottom,
+                    transparent 0%,
+                    rgba(0, 0, 0, 0.35) 15%,
+                    #000 32%,
+                    #000 68%,
+                    rgba(0, 0, 0, 0.35) 85%,
+                    transparent 100%);
+            mask-image: linear-gradient(to bottom,
+                    transparent 0%,
+                    rgba(0, 0, 0, 0.35) 15%,
+                    #000 32%,
+                    #000 68%,
+                    rgba(0, 0, 0, 0.35) 85%,
+                    transparent 100%);
         }
 
         #subtitles-overlay.visible {
@@ -1511,10 +1507,9 @@
             background: rgba(0, 0, 0, 0.28);
             backdrop-filter: blur(4px);
             text-shadow: var(--active-glow,
-                0 0 10px rgba(124, 0, 255, 0.85),
-                0 0 22px rgba(124, 0, 255, 0.55),
-                0 0 44px rgba(124, 0, 255, 0.35)
-            );
+                    0 0 10px rgba(124, 0, 255, 0.85),
+                    0 0 22px rgba(124, 0, 255, 0.55),
+                    0 0 44px rgba(124, 0, 255, 0.35));
         }
 
         .load-ring {
@@ -1572,44 +1567,290 @@
             }
         }
 
-        #debug-time-display { position: fixed; top: 15px; left: 50%; transform: translateX(-50%); z-index: 9999; display: none; align-items: center; justify-content: center; gap: 10px; padding: 6px 8px; min-width: 150px; font-size: 18px; color: #0f0; background: rgba(0,0,0,.8); border: 1px solid rgba(0,255,0,.3); border-radius: 99px; backdrop-filter: blur(6px); cursor: pointer; }
-        #debug-time-display:hover { border-color: rgba(0,255,0,.8); box-shadow: 0 0 12px rgba(0,255,0,.3); }
-        #debug-time-display, #debug-time-display *, #debug-seek-modal, #debug-seek-modal * { font-family: 'Courier New', monospace; }
-        #debug-time-text { min-width: 90px; text-align: center; letter-spacing: 1px; }
-        .debug-seek-btn, #debug-seek-modal button { background: rgba(0,255,0,.1); border: 1px solid rgba(0,255,0,.3); border-radius: 8px; color: #0f0; font-size: 13px; font-weight: bold; padding: 7px 12px; cursor: pointer; transition: background .2s, border-color .2s; }
-        .debug-seek-btn { min-width: 46px; border-radius: 99px; padding: 4px 10px; }
-        .debug-seek-btn:hover, #debug-seek-modal button:not(:disabled):hover { background: rgba(0,255,0,.22); border-color: rgba(0,255,0,.75); }
-        #debug-seek-modal button:disabled { opacity: .35; cursor: not-allowed; }
-        #debug-seek-modal { position: fixed; top: 66px; left: 50%; transform: translateX(-50%); z-index: 10000; width: 350px; max-height: calc(100vh - 80px); overflow-y: auto; display: none; flex-direction: column; gap: 12px; padding: 16px; color: #0f0; background: rgba(0,0,0,.9); border: 1px solid rgba(0,255,0,.4); border-radius: 14px; backdrop-filter: blur(10px); box-shadow: 0 0 30px rgba(0,255,0,.15); }
-        #debug-seek-modal.open { display: flex; }
-        #debug-quotes-window { position: absolute; inset: 0; display: none; flex-direction: column; justify-content: center; gap: 12px; padding: 16px; background: #000; border-radius: 14px; z-index: 2; }
-        #debug-quotes-window.open { display: flex; }
-        #creator-top-text:empty, #creator-lower-text:empty { display: block; min-width: 160px; min-height: 1.3em; cursor: pointer; }
-        .dbg-stepper { display: flex; gap: 6px; }
-        #debug-seek-modal .dbg-stepper button { width: 30px; padding: 4px 0; font-size: 16px; }
-        #debug-step-input { -moz-appearance: textfield; appearance: textfield; }
-        #debug-step-input::-webkit-inner-spin-button, #debug-step-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-        .dbg-head { display: flex; justify-content: space-between; align-items: center; font-size: 14px; letter-spacing: 2px; color: rgba(0,255,0,.7); }
-        #debug-seek-modal #debug-seek-cancel { color: rgba(255,80,80,.8); border-color: rgba(255,80,80,.3); padding: 3px 9px; }
-        .dbg-box { display: flex; flex-direction: column; gap: 10px; padding: 10px; border: 1px solid rgba(0,255,0,.18); border-radius: 10px; }
-        .dbg-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; color: rgba(0,255,0,.75); }
-        .dbg-row > button { flex: 1; }
-        #debug-seek-modal input[type="text"], #debug-seek-modal input[type="number"] { min-width: 0; padding: 6px 10px; font-size: 16px; text-align: center; color: #0f0; background: rgba(0,0,0,.6); border: 1px solid rgba(0,255,0,.3); border-radius: 8px; outline: none; }
-        #debug-seek-modal input:focus { border-color: rgba(0,255,0,.8); }
-        #debug-seek-input { flex: 1; }
-        #debug-step-input { width: 70px; }
-        label.dbg-row { cursor: pointer; }
-        .dbg-row input[type="checkbox"] { appearance: none; -webkit-appearance: none; position: relative; flex-shrink: 0; width: 38px; height: 20px; border: 1px solid rgba(0,255,0,.35); border-radius: 99px; background: rgba(0,255,0,.06); cursor: pointer; transition: background .2s; }
-        .dbg-row input[type="checkbox"]::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: rgba(0,255,0,.5); transition: transform .2s, background .2s; }
-        .dbg-row input[type="checkbox"]:checked { background: rgba(0,255,0,.3); border-color: #0f0; }
-        .dbg-row input[type="checkbox"]:checked::after { transform: translateX(18px); background: #0f0; }
-        .dbg-row input[type="checkbox"]:focus-visible { outline: 2px solid #0f0; outline-offset: 2px; }
-        .show-times .subtitle-line { position: relative; padding-left: 110px; padding-right: 110px; }
-        .show-times .subtitle-line::before { content: attr(data-time); position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font: 16px 'Courier New', monospace; letter-spacing: 0; color: #0f0; }
-        #prev-btn.cd-denied path, #next-btn.cd-denied path { fill: #ff2d3f !important; }
-        .q-play.cd-denied .q-ico { stroke: #ff2d3f !important; }
-        #qt-play.cd-denied, #track-ready-play.cd-denied { background: rgba(255,45,63,.55) !important; border-color: #ff2d3f !important; }
-        .track-card.cd-denied .track-icon-frame { border-color: #ff2d3f !important; box-shadow: 0 0 25px #ff2d3f !important; }
+        #debug-time-display {
+            position: fixed;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 6px 8px;
+            min-width: 150px;
+            font-size: 18px;
+            color: #0f0;
+            background: rgba(0, 0, 0, .8);
+            border: 1px solid rgba(0, 255, 0, .3);
+            border-radius: 99px;
+            backdrop-filter: blur(6px);
+            cursor: pointer;
+        }
+
+        #debug-time-display:hover {
+            border-color: rgba(0, 255, 0, .8);
+            box-shadow: 0 0 12px rgba(0, 255, 0, .3);
+        }
+
+        #debug-time-display,
+        #debug-time-display *,
+        #debug-seek-modal,
+        #debug-seek-modal * {
+            font-family: 'Courier New', monospace;
+        }
+
+        #debug-time-text {
+            min-width: 90px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .debug-seek-btn,
+        #debug-seek-modal button {
+            background: rgba(0, 255, 0, .1);
+            border: 1px solid rgba(0, 255, 0, .3);
+            border-radius: 8px;
+            color: #0f0;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 7px 12px;
+            cursor: pointer;
+            transition: background .2s, border-color .2s;
+        }
+
+        .debug-seek-btn {
+            min-width: 46px;
+            border-radius: 99px;
+            padding: 4px 10px;
+        }
+
+        .debug-seek-btn:hover,
+        #debug-seek-modal button:not(:disabled):hover {
+            background: rgba(0, 255, 0, .22);
+            border-color: rgba(0, 255, 0, .75);
+        }
+
+        #debug-seek-modal button:disabled {
+            opacity: .35;
+            cursor: not-allowed;
+        }
+
+        #debug-seek-modal {
+            position: fixed;
+            top: 66px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10000;
+            width: 350px;
+            max-height: calc(100vh - 80px);
+            overflow-y: auto;
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+            padding: 16px;
+            color: #0f0;
+            background: rgba(0, 0, 0, .9);
+            border: 1px solid rgba(0, 255, 0, .4);
+            border-radius: 14px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 30px rgba(0, 255, 0, .15);
+        }
+
+        #debug-seek-modal.open {
+            display: flex;
+        }
+
+        #debug-quotes-window {
+            position: absolute;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 12px;
+            padding: 16px;
+            background: #000;
+            border-radius: 14px;
+            z-index: 2;
+        }
+
+        #debug-quotes-window.open {
+            display: flex;
+        }
+
+        #creator-top-text:empty,
+        #creator-lower-text:empty {
+            display: block;
+            min-width: 160px;
+            min-height: 1.3em;
+            cursor: pointer;
+        }
+
+        .dbg-stepper {
+            display: flex;
+            gap: 6px;
+        }
+
+        #debug-seek-modal .dbg-stepper button {
+            width: 30px;
+            padding: 4px 0;
+            font-size: 16px;
+        }
+
+        #debug-step-input {
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+
+        #debug-step-input::-webkit-inner-spin-button,
+        #debug-step-input::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .dbg-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            letter-spacing: 2px;
+            color: rgba(0, 255, 0, .7);
+        }
+
+        #debug-seek-modal #debug-seek-cancel {
+            color: rgba(255, 80, 80, .8);
+            border-color: rgba(255, 80, 80, .3);
+            padding: 3px 9px;
+        }
+
+        .dbg-box {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 10px;
+            border: 1px solid rgba(0, 255, 0, .18);
+            border-radius: 10px;
+        }
+
+        .dbg-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: rgba(0, 255, 0, .75);
+        }
+
+        .dbg-row>button {
+            flex: 1;
+        }
+
+        #debug-seek-modal input[type="text"],
+        #debug-seek-modal input[type="number"] {
+            min-width: 0;
+            padding: 6px 10px;
+            font-size: 16px;
+            text-align: center;
+            color: #0f0;
+            background: rgba(0, 0, 0, .6);
+            border: 1px solid rgba(0, 255, 0, .3);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        #debug-seek-modal input:focus {
+            border-color: rgba(0, 255, 0, .8);
+        }
+
+        #debug-seek-input {
+            flex: 1;
+        }
+
+        #debug-step-input {
+            width: 70px;
+        }
+
+        label.dbg-row {
+            cursor: pointer;
+        }
+
+        .dbg-row input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            position: relative;
+            flex-shrink: 0;
+            width: 38px;
+            height: 20px;
+            border: 1px solid rgba(0, 255, 0, .35);
+            border-radius: 99px;
+            background: rgba(0, 255, 0, .06);
+            cursor: pointer;
+            transition: background .2s;
+        }
+
+        .dbg-row input[type="checkbox"]::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(0, 255, 0, .5);
+            transition: transform .2s, background .2s;
+        }
+
+        .dbg-row input[type="checkbox"]:checked {
+            background: rgba(0, 255, 0, .3);
+            border-color: #0f0;
+        }
+
+        .dbg-row input[type="checkbox"]:checked::after {
+            transform: translateX(18px);
+            background: #0f0;
+        }
+
+        .dbg-row input[type="checkbox"]:focus-visible {
+            outline: 2px solid #0f0;
+            outline-offset: 2px;
+        }
+
+        .show-times .subtitle-line {
+            position: relative;
+            padding-left: 110px;
+            padding-right: 110px;
+        }
+
+        .show-times .subtitle-line::before {
+            content: attr(data-time);
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font: 16px 'Courier New', monospace;
+            letter-spacing: 0;
+            color: #0f0;
+        }
+
+        #prev-btn.cd-denied path,
+        #next-btn.cd-denied path {
+            fill: #ff2d3f !important;
+        }
+
+        .q-play.cd-denied .q-ico {
+            stroke: #ff2d3f !important;
+        }
+
+        #qt-play.cd-denied,
+        #track-ready-play.cd-denied {
+            background: rgba(255, 45, 63, .55) !important;
+            border-color: #ff2d3f !important;
+        }
+
+        .track-card.cd-denied .track-icon-frame {
+            border-color: #ff2d3f !important;
+            box-shadow: 0 0 25px #ff2d3f !important;
+        }
 
         #error-toasts {
             position: fixed;
@@ -1683,88 +1924,583 @@
             }
         }
 
-        .player-top { gap: 14px; }
-        .player-controls { gap: 12px; }
-        .player-controls #more-btn { width: 38px; height: 38px; border: 1px solid rgba(159,70,167,.65); border-radius: 10px; background: rgba(124,0,255,.14); }
-        #more-btn svg { width: 24px; height: 24px; }
-        .q-pop { background: rgba(10,6,18,.95); border: 1px solid #7c00ff; border-radius: 14px; color: #fff; box-shadow: 0 0 22px rgba(124,0,255,.4); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s, transform .2s, visibility .2s; }
-        .q-pop.open { opacity: 1; visibility: visible; pointer-events: auto; }
-        #more-menu { position: absolute; right: 0; bottom: calc(100% + 10px); width: 300px; padding: 6px; z-index: 41; }
-        #more-menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; background: none; border: 0; border-radius: 9px; color: #fff; font-size: 14px; text-align: left; cursor: pointer; }
-        #more-menu button:hover { background: rgba(124,0,255,.28); }
-        #more-menu span { flex: 1; }
-        .q-ico { width: 22px; height: 22px; flex-shrink: 0; fill: none; stroke: #d38ee7; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-        button:hover > .q-ico, .q-ico:hover { stroke: #7c00ff; }
-        .toggle > .q-ico { stroke: #d38ee7; }
-        .toggle:hover > .q-ico { stroke: #6764f0; }
-        .toggle[aria-checked="true"] > .q-ico, .toggle[aria-expanded="true"] > .q-ico { stroke: #7c00ff; }
-        #more-btn svg { fill: #d38ee7; }
-        #more-btn:hover svg { fill: #6764f0; }
-        #more-btn[aria-expanded="true"] svg { fill: #7c00ff; }
-        #menu-btn:hover path, #mini-back-btn:hover path, #mm-back:hover path { stroke: #7c00ff; }
-        #prev-btn:hover path, #next-btn:hover path, .volume-icon:hover path[fill] { fill: #7c00ff; }
-        .volume-icon:hover path[stroke] { stroke: #7c00ff; }
-        #play-pause-btn:hover circle, #mini-play-btn:hover circle, #track-ready-play:hover circle, .track-play-badge svg:hover circle { fill: #7c00ff; }
-        #more-menu button[hidden] { display: none; }
-        .q-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
-        .track-load-fill.done { background: #00d255; }
-        #queue-list .q-title, #queue-list .q-artist { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.35; }
-        #queue-list .q-title { color: #fff; }
-        #queue-list .q-artist { color: #e6e6e6; }
-        #queue-panel #restore-toast { position: static; transform: none; width: auto; max-width: none; margin-top: auto; flex-shrink: 0; box-shadow: none; text-align: center; font-size: 14px; }
-        #queue-panel #restore-toast { overflow: hidden; max-height: 160px; transition: opacity .4s ease, transform .4s ease, max-height .4s ease, padding .4s ease, border-width .4s ease, visibility .4s; }
-        #queue-panel #restore-toast:not(.open) { max-height: 0; padding-top: 0; padding-bottom: 0; border-width: 0; transform: translateY(16px); }
-        #queue-toast-info { flex-basis: 100%; display: flex; justify-content: center; align-items: center; gap: 8px; min-width: 0; }
-        #queue-toast-track { max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #e6e6e6; }
-        #queue-toast-count { padding: 1px 9px; border-radius: 99px; background: #7c00ff; color: #fff; font-size: 13px; }
-        #queue-toast-count[hidden] { display: none; }
-        #queue-toast.bump { animation: q-bump .45s ease; }
-        #queue-toast.bump #queue-toast-track, #queue-toast.bump #queue-toast-count { animation: q-rise .45s ease; }
-        @keyframes q-bump { 35% { scale: 1.07; box-shadow: 0 0 34px #7c00ff; border-color: #00d255; } }
-        @keyframes q-rise { from { opacity: 0; translate: 0 12px; } }
-        #queue-list li.added { animation: q-added 1.2s ease; }
-        @keyframes q-added { from { background: rgba(0,210,85,.45); border-color: #00d255; translate: 24px 0; } 30% { translate: 0 0; } }
-        #queue-list { overflow-x: hidden; }
-        html body #queue-toast.q-pop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; width: 340px; max-width: 340px; padding: 10px 12px 12px; }
-        #queue-toast-text, #queue-toast-info { grid-column: 1 / -1; }
-        #queue-toast-text { height: 40px; padding: 0 22px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 14px; line-height: 20px; }
-        #queue-toast-info { height: 22px; }
-        #queue-toast-track { max-width: none; font-size: 14px; }
-        #queue-toast #qt-play, #queue-toast #qt-order { height: 34px; padding: 0 4px; font-size: 13px; white-space: nowrap; }
-        #queue-toast #qt-close { position: absolute; top: 4px; right: 6px; padding: 2px 8px; background: none; border: 0; font-size: 18px; }
-        #queue-list li { position: relative; flex-shrink: 0; }
-        #queue-list .track-load-bar { position: absolute; left: 8px; right: 8px; bottom: 1px; width: auto; height: 5px; margin: 0; }
-        #queue-hint { font-size: 14px; text-align: center; color: #d38ee7; }
-        .q-check { visibility: hidden; }
-        [aria-checked="true"] .q-check { visibility: visible; }
-        #mode-toast { position: absolute; left: 50%; bottom: calc(100% + 12px); transform: translateX(-50%); width: max-content; max-width: 100%; padding: 8px 16px; font-size: 14px; cursor: pointer; z-index: 42; }
-        #player-load-label.visible ~ #mode-toast { bottom: calc(100% + 54px); }
-        #more-menu.open ~ #mode-toast { bottom: calc(100% + 290px); }
-        #queue-note { position: fixed; right: 24px; top: 57%; max-width: 300px; padding: 11px 16px; font-size: 14px; z-index: 33; cursor: pointer; }
-        #queue-btn { position: fixed; right: 27px; top: 27px; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 31; }
-        #queue-btn .q-ico { width: 22px; height: 22px; }
-        #queue-panel { position: fixed; top: 16px; bottom: 16px; right: 16px; width: 340px; padding: 14px; display: flex; flex-direction: column; gap: 10px; z-index: 34; transform: translateX(24px); }
-        #queue-panel { opacity: 1; transform: translateX(calc(100% + 40px)); transition: transform .35s ease, visibility .35s; }
-        #queue-panel.open { transform: none; }
-        .q-actions { width: 64px; flex-shrink: 0; display: flex; justify-content: flex-end; gap: 4px; }
-        body.queue-open #queue-note, body.queue-open #queue-toast { top: auto; left: auto; right: 368px; bottom: 122px; max-width: 260px; transform: translateY(50%); }
-        body.queue-open:has(#queue-toast.open) #queue-note { bottom: 260px; }
-        body.queue-open #preload-toast { right: 368px; bottom: 16px; width: 260px; padding: 10px 14px; font-size: 13px; white-space: normal; }
-        .q-head { display: flex; justify-content: space-between; align-items: center; font-size: 18px; }
-        .q-btn { display: flex; padding: 4px; background: none; border: 0; cursor: pointer; }
-        #queue-list { list-style: none; overflow-y: auto; flex: 0 1 auto; display: flex; flex-direction: column; gap: 6px; }
-        #queue-list li { display: flex; align-items: center; gap: 10px; padding: 8px; border: 1px solid rgba(211,142,231,.3); border-radius: 10px; cursor: grab; }
-        #queue-list li.current { border-color: #7c00ff; background: rgba(103,100,240,.25); }
-        #queue-list li.dragging { border-color: #a97eea; }
-        .drag-arrow, #queue-list li.dragging .drag-grip { display: none; }
-        #queue-list li.dragging .drag-arrow { display: inline; stroke: #ff2d3f; }
-        #queue-list span { overflow-wrap: anywhere; font-size: 14px; }
-        #restore-toast, #queue-toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); width: max-content; max-width: 92vw; padding: 10px 14px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; z-index: 10000; }
-        #saved-toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); width: max-content; max-width: 92vw; padding: 10px 14px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; z-index: 10000; animation: saved-pulse 1.8s ease-in-out infinite; }
-        @keyframes saved-pulse { 0%, 100% { box-shadow: 0 4px 10px rgba(124,0,255,.35); } 50% { box-shadow: 0 12px 34px #7c00ff; } }
-        body.site-pending #saved-toast { visibility: hidden; }
-        #saved-toast button, #restore-toast button, #queue-toast button { color: #fff; background: rgba(103,100,240,.18); border: 1px solid #7c00ff; border-radius: 99px; padding: 7px 14px; cursor: pointer; }
-        #saved-toast button:hover, #restore-toast button:hover, #queue-toast button:hover { background: rgba(124,0,255,.4); }
+        .player-top {
+            gap: 14px;
+        }
+
+        .player-controls {
+            gap: 12px;
+        }
+
+        .player-controls #more-btn {
+            width: 38px;
+            height: 38px;
+            border: 1px solid rgba(159, 70, 167, .65);
+            border-radius: 10px;
+            background: rgba(124, 0, 255, .14);
+        }
+
+        #more-btn svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .q-pop {
+            background: rgba(10, 6, 18, .95);
+            border: 1px solid #7c00ff;
+            border-radius: 14px;
+            color: #fff;
+            box-shadow: 0 0 22px rgba(124, 0, 255, .4);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity .2s, transform .2s, visibility .2s;
+        }
+
+        .q-pop.open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        #more-menu {
+            position: absolute;
+            right: 0;
+            bottom: calc(100% + 10px);
+            width: 300px;
+            padding: 6px;
+            z-index: 41;
+        }
+
+        #more-menu button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 9px 10px;
+            background: none;
+            border: 0;
+            border-radius: 9px;
+            color: #fff;
+            font-size: 14px;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        #more-menu button:hover {
+            background: rgba(124, 0, 255, .28);
+        }
+
+        #more-menu span {
+            flex: 1;
+        }
+
+        .q-ico {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+            fill: none;
+            stroke: #d38ee7;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        button:hover>.q-ico,
+        .q-ico:hover {
+            stroke: #7c00ff;
+        }
+
+        .toggle>.q-ico {
+            stroke: #d38ee7;
+        }
+
+        .toggle:hover>.q-ico {
+            stroke: #6764f0;
+        }
+
+        .toggle[aria-checked="true"]>.q-ico,
+        .toggle[aria-expanded="true"]>.q-ico {
+            stroke: #7c00ff;
+        }
+
+        #more-btn svg {
+            fill: #d38ee7;
+        }
+
+        #more-btn:hover svg {
+            fill: #6764f0;
+        }
+
+        #more-btn[aria-expanded="true"] svg {
+            fill: #7c00ff;
+        }
+
+        #menu-btn:hover path,
+        #mini-back-btn:hover path,
+        #mm-back:hover path {
+            stroke: #7c00ff;
+        }
+
+        #prev-btn:hover path,
+        #next-btn:hover path,
+        .volume-icon:hover path[fill] {
+            fill: #7c00ff;
+        }
+
+        .volume-icon:hover path[stroke] {
+            stroke: #7c00ff;
+        }
+
+        #play-pause-btn:hover circle,
+        #mini-play-btn:hover circle,
+        #track-ready-play:hover circle,
+        .track-play-badge svg:hover circle {
+            fill: #7c00ff;
+        }
+
+        #more-menu button[hidden] {
+            display: none;
+        }
+
+        .q-info {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .track-load-fill.done {
+            background: #00d255;
+        }
+
+        #queue-list .q-title,
+        #queue-list .q-artist {
+            display: block;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.35;
+        }
+
+        #queue-list .q-title {
+            color: #fff;
+        }
+
+        #queue-list .q-artist {
+            color: #e6e6e6;
+        }
+
+        #queue-panel #restore-toast {
+            position: static;
+            transform: none;
+            width: auto;
+            max-width: none;
+            margin-top: auto;
+            flex-shrink: 0;
+            box-shadow: none;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        #queue-panel #restore-toast {
+            overflow: hidden;
+            max-height: 160px;
+            transition: opacity .4s ease, transform .4s ease, max-height .4s ease, padding .4s ease, border-width .4s ease, visibility .4s;
+        }
+
+        #queue-panel #restore-toast:not(.open) {
+            max-height: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            border-width: 0;
+            transform: translateY(16px);
+        }
+
+        #queue-toast-info {
+            flex-basis: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        #queue-toast-track {
+            max-width: 300px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: #e6e6e6;
+        }
+
+        #queue-toast-count {
+            padding: 1px 9px;
+            border-radius: 99px;
+            background: #7c00ff;
+            color: #fff;
+            font-size: 13px;
+        }
+
+        #queue-toast-count[hidden] {
+            display: none;
+        }
+
+        #queue-toast.bump {
+            animation: q-bump .45s ease;
+        }
+
+        #queue-toast.bump #queue-toast-track,
+        #queue-toast.bump #queue-toast-count {
+            animation: q-rise .45s ease;
+        }
+
+        @keyframes q-bump {
+            35% {
+                scale: 1.07;
+                box-shadow: 0 0 34px #7c00ff;
+                border-color: #00d255;
+            }
+        }
+
+        @keyframes q-rise {
+            from {
+                opacity: 0;
+                translate: 0 12px;
+            }
+        }
+
+        #queue-list li.added {
+            animation: q-added 1.2s ease;
+        }
+
+        @keyframes q-added {
+            from {
+                background: rgba(0, 210, 85, .45);
+                border-color: #00d255;
+                translate: 24px 0;
+            }
+
+            30% {
+                translate: 0 0;
+            }
+        }
+
+        #queue-list {
+            overflow-x: hidden;
+        }
+
+        html body #queue-toast.q-pop {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 8px;
+            width: 340px;
+            max-width: 340px;
+            padding: 10px 12px 12px;
+        }
+
+        #queue-toast-text,
+        #queue-toast-info {
+            grid-column: 1 / -1;
+        }
+
+        #queue-toast-text {
+            height: 40px;
+            padding: 0 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 14px;
+            line-height: 20px;
+        }
+
+        #queue-toast-info {
+            height: 22px;
+        }
+
+        #queue-toast-track {
+            max-width: none;
+            font-size: 14px;
+        }
+
+        #queue-toast #qt-play,
+        #queue-toast #qt-order {
+            height: 34px;
+            padding: 0 4px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        #queue-toast #qt-close {
+            position: absolute;
+            top: 4px;
+            right: 6px;
+            padding: 2px 8px;
+            background: none;
+            border: 0;
+            font-size: 18px;
+        }
+
+        #queue-list li {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        #queue-list .track-load-bar {
+            position: absolute;
+            left: 8px;
+            right: 8px;
+            bottom: 1px;
+            width: auto;
+            height: 5px;
+            margin: 0;
+        }
+
+        #queue-hint {
+            font-size: 14px;
+            text-align: center;
+            color: #d38ee7;
+        }
+
+        .q-check {
+            visibility: hidden;
+        }
+
+        [aria-checked="true"] .q-check {
+            visibility: visible;
+        }
+
+        #mode-toast {
+            position: absolute;
+            left: 50%;
+            bottom: calc(100% + 12px);
+            transform: translateX(-50%);
+            width: max-content;
+            max-width: 100%;
+            padding: 8px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            z-index: 42;
+        }
+
+        #player-load-label.visible~#mode-toast {
+            bottom: calc(100% + 54px);
+        }
+
+        #more-menu.open~#mode-toast {
+            bottom: calc(100% + 290px);
+        }
+
+        #queue-note {
+            position: fixed;
+            right: 24px;
+            top: 57%;
+            max-width: 300px;
+            padding: 11px 16px;
+            font-size: 14px;
+            z-index: 33;
+            cursor: pointer;
+        }
+
+        #queue-btn {
+            position: fixed;
+            right: 27px;
+            top: 27px;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 31;
+        }
+
+        #queue-btn .q-ico {
+            width: 22px;
+            height: 22px;
+        }
+
+        #queue-panel {
+            position: fixed;
+            top: 16px;
+            bottom: 16px;
+            right: 16px;
+            width: 340px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 34;
+            transform: translateX(24px);
+        }
+
+        #queue-panel {
+            opacity: 1;
+            transform: translateX(calc(100% + 40px));
+            transition: transform .35s ease, visibility .35s;
+        }
+
+        #queue-panel.open {
+            transform: none;
+        }
+
+        .q-actions {
+            width: 64px;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 4px;
+        }
+
+        body.queue-open #queue-note,
+        body.queue-open #queue-toast {
+            top: auto;
+            left: auto;
+            right: 368px;
+            bottom: 122px;
+            max-width: 260px;
+            transform: translateY(50%);
+        }
+
+        body.queue-open:has(#queue-toast.open) #queue-note {
+            bottom: 260px;
+        }
+
+        body.queue-open #preload-toast {
+            right: 368px;
+            bottom: 16px;
+            width: 260px;
+            padding: 10px 14px;
+            font-size: 13px;
+            white-space: normal;
+        }
+
+        .q-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 18px;
+        }
+
+        .q-btn {
+            display: flex;
+            padding: 4px;
+            background: none;
+            border: 0;
+            cursor: pointer;
+        }
+
+        #queue-list {
+            list-style: none;
+            overflow-y: auto;
+            flex: 0 1 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        #queue-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            border: 1px solid rgba(211, 142, 231, .3);
+            border-radius: 10px;
+            cursor: grab;
+        }
+
+        #queue-list li.current {
+            border-color: #7c00ff;
+            background: rgba(103, 100, 240, .25);
+        }
+
+        #queue-list li.dragging {
+            border-color: #a97eea;
+        }
+
+        .drag-arrow,
+        #queue-list li.dragging .drag-grip {
+            display: none;
+        }
+
+        #queue-list li.dragging .drag-arrow {
+            display: inline;
+            stroke: #ff2d3f;
+        }
+
+        #queue-list span {
+            overflow-wrap: anywhere;
+            font-size: 14px;
+        }
+
+        #restore-toast,
+        #queue-toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: max-content;
+            max-width: 92vw;
+            padding: 10px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            z-index: 10000;
+        }
+
+        #saved-toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: max-content;
+            max-width: 92vw;
+            padding: 10px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            z-index: 10000;
+            animation: saved-pulse 1.8s ease-in-out infinite;
+        }
+
+        @keyframes saved-pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 4px 10px rgba(124, 0, 255, .35);
+            }
+
+            50% {
+                box-shadow: 0 12px 34px #7c00ff;
+            }
+        }
+
+        body.site-pending #saved-toast {
+            visibility: hidden;
+        }
+
+        #saved-toast button,
+        #restore-toast button,
+        #queue-toast button {
+            color: #fff;
+            background: rgba(103, 100, 240, .18);
+            border: 1px solid #7c00ff;
+            border-radius: 99px;
+            padding: 7px 14px;
+            cursor: pointer;
+        }
+
+        #saved-toast button:hover,
+        #restore-toast button:hover,
+        #queue-toast button:hover {
+            background: rgba(124, 0, 255, .4);
+        }
 
         @media (max-width: 700px) {
             * {
@@ -1815,7 +2551,8 @@
     <div id="creator-hud" class="hidden">
         <div id="creator-badge" aria-label="Информация о создателе сайта">
             <div class="creator-normal-content" id="creator-normal-content">
-                <a id="creator-avatar-link" href="#" target="_self" rel="noopener noreferrer" title="Сайт создателя" aria-label="Сайт создателя">
+                <a id="creator-avatar-link" href="#" target="_self" rel="noopener noreferrer" title="Сайт создателя"
+                    aria-label="Сайт создателя">
                     <img id="creator-avatar" src="assets/creator.png" alt="Аватар создателя">
                     <img id="creator-site-icon" src="assets/creator_site_icon.png" alt="" aria-hidden="true">
                 </a>
@@ -1833,11 +2570,15 @@
 
     <div id="start-screen">
         <div id="loader-zone">
-            <div class="ld-item"><div class="ld-spinner"></div></div>
+            <div class="ld-item">
+                <div class="ld-spinner"></div>
+            </div>
             <div class="ld-item ld-title">Идет загрузка контента сайта.</div>
             <div class="ld-item ld-subtitle">Мы не можем вас пропустить, пока тут не станет красиво..</div>
             <div class="ld-item ld-text">Подождите, совсем скоро мы покажем, зачем вы здесь.</div>
-            <div class="ld-item ld-bar"><div class="ld-fill" id="ld-fill"></div></div>
+            <div class="ld-item ld-bar">
+                <div class="ld-fill" id="ld-fill"></div>
+            </div>
             <div class="ld-item ld-counter">
                 <span>Загружено: <b id="ld-done">0</b> / <b id="ld-total">0</b></span>
                 <span>Осталось: <b id="ld-left">0</b></span>
@@ -1896,7 +2637,8 @@
     <div id="load-warning" role="alertdialog" aria-modal="true" aria-labelledby="load-warning-title">
         <div class="load-warning-box">
             <div id="load-warning-title">Идет загрузка трека</div>
-            <div class="load-warning-text">При переходе на другой трек загрузка не прекратится, но воспроизведение не будет запущено автоматически.</div>
+            <div class="load-warning-text">При переходе на другой трек загрузка не прекратится, но воспроизведение не
+                будет запущено автоматически.</div>
             <div class="load-warning-actions">
                 <button type="button" id="load-warning-wait">Подождать загрузку</button>
                 <button type="button" id="load-warning-dismiss">Убрать предупреждение</button>
@@ -1960,12 +2702,41 @@
             </div>
 
             <div id="more-menu" class="q-pop">
-                    <button type="button" id="mm-repeat" class="toggle" title="Повторять этот трек без перехода дальше" role="menuitemcheckbox"><svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3l3 3-3 3M4 11V9a3 3 0 013-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 01-3 3H4"/></svg><span>Повтор воспроизведения</span><svg class="q-ico q-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-                    <button type="button" id="mm-auto" class="toggle" title="Включать следующий трек после окончания текущего" role="menuitemcheckbox"><svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l10 7-10 7zM19 5v14"/></svg><span>Переход к следующему</span><svg class="q-ico q-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-                    <button type="button" id="mm-loop" class="toggle" role="menuitemcheckbox" title="После последнего трека начинать очередь заново" hidden><svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0113.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 01-13.7 5.6L4 15M4 20v-5h5"/></svg><span>Повтор очереди</span><svg class="q-ico q-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-                    <button type="button" id="mm-back" title="Открыть меню выбора треков" ><svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true" style="stroke:url(#player-icon-grad)"><path d="M9.5 4L4 9.5L9.5 15"/><path d="M4 9.5H14.5C17.8 9.5 20.5 12.2 20.5 15.5C20.5 18.8 17.8 21 14.5 21H10"/></svg><span>Вернуться к выбору музыки</span></button>
-                    <button type="button" id="mm-queue" class="toggle" title="Самому составлять порядок треков" ><svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12M3 12h12M3 18h8M18 14v7M14.5 17.5h7"/></svg><span>Включить свою очередь</span></button>
-                    <button type="button" id="mm-close" title="Закрыть это меню" ><svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Закрыть</span></button>
+                <button type="button" id="mm-repeat" class="toggle" title="Повторять этот трек без перехода дальше"
+                    role="menuitemcheckbox"><svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M17 3l3 3-3 3M4 11V9a3 3 0 013-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 01-3 3H4" />
+                    </svg><span>Повтор воспроизведения</span><svg class="q-ico q-check" viewBox="0 0 24 24"
+                        aria-hidden="true">
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+                    </svg></button>
+                <button type="button" id="mm-auto" class="toggle"
+                    title="Включать следующий трек после окончания текущего" role="menuitemcheckbox"><svg class="q-ico"
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 5l10 7-10 7zM19 5v14" />
+                    </svg><span>Переход к следующему</span><svg class="q-ico q-check" viewBox="0 0 24 24"
+                        aria-hidden="true">
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+                    </svg></button>
+                <button type="button" id="mm-loop" class="toggle" role="menuitemcheckbox"
+                    title="После последнего трека начинать очередь заново" hidden><svg class="q-ico" viewBox="0 0 24 24"
+                        aria-hidden="true">
+                        <path d="M4 12a8 8 0 0113.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 01-13.7 5.6L4 15M4 20v-5h5" />
+                    </svg><span>Повтор очереди</span><svg class="q-ico q-check" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+                    </svg></button>
+                <button type="button" id="mm-back" title="Открыть меню выбора треков"><svg class="q-ico"
+                        viewBox="0 0 24 24" aria-hidden="true" style="stroke:url(#player-icon-grad)">
+                        <path d="M9.5 4L4 9.5L9.5 15" />
+                        <path d="M4 9.5H14.5C17.8 9.5 20.5 12.2 20.5 15.5C20.5 18.8 17.8 21 14.5 21H10" />
+                    </svg><span>Вернуться к выбору музыки</span></button>
+                <button type="button" id="mm-queue" class="toggle" title="Самому составлять порядок треков"><svg
+                        class="q-ico" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 6h12M3 12h12M3 18h8M18 14v7M14.5 17.5h7" />
+                    </svg><span>Включить свою очередь</span></button>
+                <button type="button" id="mm-close" title="Закрыть это меню"><svg class="q-ico" viewBox="0 0 24 24"
+                        aria-hidden="true">
+                        <path d="M6 6l12 12M18 6L6 18" />
+                    </svg><span>Закрыть</span></button>
             </div>
             <div id="mode-toast" class="q-pop" role="status" title="Нажмите, чтобы убрать"></div>
 
@@ -2056,8 +2827,13 @@
                                 </svg>
                             </button>
                         </div>
-                        <button type="button" id="more-btn" title="Другие действия" aria-label="Другие действия" aria-expanded="false">
-                            <svg viewBox="0 0 24 24" fill="url(#player-icon-grad)" aria-hidden="true"><circle cx="5" cy="12" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="19" cy="12" r="2.3"/></svg>
+                        <button type="button" id="more-btn" title="Другие действия" aria-label="Другие действия"
+                            aria-expanded="false">
+                            <svg viewBox="0 0 24 24" fill="url(#player-icon-grad)" aria-hidden="true">
+                                <circle cx="5" cy="12" r="2.3" />
+                                <circle cx="12" cy="12" r="2.3" />
+                                <circle cx="19" cy="12" r="2.3" />
+                            </svg>
                         </button>
                     </div>
                 </div>
@@ -2072,29 +2848,44 @@
         </div>
     </div>
 
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-        <linearGradient id="q-active-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#6764f0"/><stop offset="1" stop-color="#7c00ff"/></linearGradient>
-    </defs></svg>
-    <button type="button" id="queue-btn" class="q-pop toggle" title="Показать очередь треков" aria-label="Очередь треков" aria-expanded="false"><svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12M3 12h12M3 18h8M18 14v7M14.5 17.5h7"/></svg></button>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <linearGradient id="q-active-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24">
+                <stop offset="0" stop-color="#6764f0" />
+                <stop offset="1" stop-color="#7c00ff" />
+            </linearGradient>
+        </defs>
+    </svg>
+    <button type="button" id="queue-btn" class="q-pop toggle" title="Показать очередь треков"
+        aria-label="Очередь треков" aria-expanded="false"><svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 6h12M3 12h12M3 18h8M18 14v7M14.5 17.5h7" />
+        </svg></button>
     <div id="queue-note" class="q-pop" role="status" title="Нажмите, чтобы убрать"></div>
     <aside id="queue-panel" class="q-pop" aria-label="Очередь треков">
-        <div class="q-head">Очередь<button type="button" class="q-btn" id="queue-close" title="Закрыть очередь"><svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="q-head">Очередь<button type="button" class="q-btn" id="queue-close" title="Закрыть очередь"><svg
+                    class="q-ico" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                </svg></button></div>
         <ul id="queue-list"></ul>
         <p id="queue-hint" hidden>Вы можете добавить в очередь другие треки в меню</p>
         <div id="restore-toast" class="q-pop" role="status">
             <span>Была восстановлена предыдущая очередь</span>
-            <button type="button" id="restore-clear" title="Убрать из очереди всё, кроме текущего трека">Очистить</button>
+            <button type="button" id="restore-clear"
+                title="Убрать из очереди всё, кроме текущего трека">Очистить</button>
         </div>
     </aside>
     <div id="saved-toast" class="q-pop" role="status">
         <span>У вас есть сохраненная очередь</span>
-        <button type="button" id="saved-play" title="Восстановить очередь и включить трек, на котором остановились">Воспроизвести</button>
+        <button type="button" id="saved-play"
+            title="Восстановить очередь и включить трек, на котором остановились">Воспроизвести</button>
         <button type="button" id="saved-close" title="Закрыть уведомление">×</button>
     </div>
     <div id="queue-toast" class="q-pop" role="status">
         <span id="queue-toast-text"></span>
-        <div id="queue-toast-info"><span id="queue-toast-track"></span><b id="queue-toast-count" title="Добавлено подряд" hidden></b></div>
-        <button type="button" id="qt-play" title="Запустить этот трек, как только он загрузится">Воспроизвести сейчас</button>
+        <div id="queue-toast-info"><span id="queue-toast-track"></span><b id="queue-toast-count"
+                title="Добавлено подряд" hidden></b></div>
+        <button type="button" id="qt-play" title="Запустить этот трек, как только он загрузится">Воспроизвести
+            сейчас</button>
         <button type="button" id="qt-order"></button>
         <button type="button" id="qt-close" title="Убрать уведомление">×</button>
     </div>
@@ -2107,13 +2898,20 @@
     <div id="debug-seek-modal">
         <div class="dbg-head">debug<button type="button" id="debug-seek-cancel" title="Закрыть (Esc)">×</button></div>
         <div class="dbg-box">
-            <div class="dbg-row"><input type="text" id="debug-seek-input" placeholder="секунда" maxlength="10" aria-label="Перемотать к секунде"><button type="button" id="debug-seek-apply" style="flex:none">Перемотать</button></div>
-            <div class="dbg-row">Шаг кнопок, сек<span class="dbg-stepper"><button type="button" data-step="-1" title="Уменьшить шаг">−</button><input type="number" id="debug-step-input" min="0.1" step="any" value="5"><button type="button" data-step="1" title="Увеличить шаг">+</button></span></div>
+            <div class="dbg-row"><input type="text" id="debug-seek-input" placeholder="секунда" maxlength="10"
+                    aria-label="Перемотать к секунде"><button type="button" id="debug-seek-apply"
+                    style="flex:none">Перемотать</button></div>
+            <div class="dbg-row">Шаг кнопок, сек<span class="dbg-stepper"><button type="button" data-step="-1"
+                        title="Уменьшить шаг">−</button><input type="number" id="debug-step-input" min="0.1" step="any"
+                        value="5"><button type="button" data-step="1" title="Увеличить шаг">+</button></span></div>
         </div>
         <div class="dbg-box">
-            <label class="dbg-row">Отображать плашку автора<input type="checkbox" id="debug-creator-checkbox" autocomplete="off" checked></label>
-            <label class="dbg-row">Смена цитат<input type="checkbox" id="debug-quotes-checkbox" autocomplete="off" checked></label>
-            <label class="dbg-row">Отображать текст песни<input type="checkbox" id="debug-subs-checkbox" autocomplete="off" checked></label>
+            <label class="dbg-row">Отображать плашку автора<input type="checkbox" id="debug-creator-checkbox"
+                    autocomplete="off" checked></label>
+            <label class="dbg-row">Смена цитат<input type="checkbox" id="debug-quotes-checkbox" autocomplete="off"
+                    checked></label>
+            <label class="dbg-row">Отображать текст песни<input type="checkbox" id="debug-subs-checkbox"
+                    autocomplete="off" checked></label>
             <label class="dbg-row">Отображать датаметки строк<input type="checkbox" id="debug-times-checkbox"></label>
         </div>
         <div class="dbg-row">
@@ -2592,7 +3390,6 @@
             });
         }
 
-        // Если в subtitles указан путь, подменяет его содержимым файла с текстом
         function loadLyrics() {
             const tracks = trackColumns.flat().map(node => node.track)
                 .filter(track => typeof track.subtitles === 'string');
@@ -3147,7 +3944,6 @@
             }
 
             function updateDebugSecretsButtonsState() {
-                // кнопки секретов доступны всегда
             }
 
             function updateNavTooltips(baseCoord = currentTrackCoord) {
@@ -4725,7 +5521,7 @@
                         + (current
                             ? qButton('q-toggle-play', '', '')
                             : qButton('q-play', 'Воспроизвести этот трек', 'M7 5l12 7-12 7z')
-                                + qButton('q-del', 'Удалить из очереди', 'M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5'))
+                            + qButton('q-del', 'Удалить из очереди', 'M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5'))
                         + '</div>';
                     const { title, artist } = getTrackNode(item.coord).track;
                     li.querySelector('.q-title').textContent = li.querySelector('.q-title').title = title || 'Без названия';
@@ -4783,7 +5579,6 @@
             const QUEUE_KEY = 'orchestra-queue-v1';
             const savedToast = $('saved-toast');
 
-            // Ключ трека: поле id из конфига, а без него путь к аудиофайлу
             function trackKey(coord) {
                 const track = getTrackNode(coord).track;
                 return track.id || track.audio;
@@ -4910,7 +5705,6 @@
                 addStreak = queueToast.classList.contains('open') ? addStreak + 1 : 1;
                 showQueueToast(`Песня добавлена в ${addFirst ? 'начало' : 'конец'} очереди`);
 
-                // перезапуск анимации на каждое добавление
                 queueToast.classList.remove('bump');
                 void queueToast.offsetWidth;
                 queueToast.classList.add('bump');
@@ -5048,7 +5842,6 @@
                 closeSeekModal();
             }
 
-            // Проход по всем секретам. Играющий, загружаемый и стоящие в очереди не скрываются
             let secretsOpened = false;
             function setSecrets(visible) {
                 secretsOpened = visible;
@@ -5056,7 +5849,6 @@
                 if (hasPlayedAnyTrack) coords.push(currentTrackCoord);
                 loadJobs.forEach(job => coords.push(job.coord));
                 trackColumns.forEach((colArr, col) => {
-                    // строки выше защищённой тоже не трогаем, чтобы в колонке не было разрывов
                     const keep = Math.max(-1, ...coords.filter(c => c.col === col).map(c => c.row));
                     colArr.forEach((node, row) => {
                         if (node.isNextTrack && (visible || row > keep)) node.unlocked = visible;
@@ -5092,7 +5884,6 @@
                     return;
                 }
 
-                // повторный ввод команды отменяет её действие
                 tokens.forEach((cmd) => {
                     if (cmd === 'debug') {
                         debugVisible ? hideDebugTime() : showDebugTime();
@@ -5250,12 +6041,11 @@
                 ['creator-top-text', 'creator-lower-text'].forEach((id) => {
                     const el = document.getElementById(id);
                     if (quotesRotationEnabled) el.classList.toggle('is-clickable', new Set(el._textList || []).size > 1);
-                    scheduleCreatorTextRotation(el); // при выключении только сбрасывает таймер
+                    scheduleCreatorTextRotation(el);
                 });
             });
 
             document.getElementById('debug-creator-checkbox').addEventListener('change', (e) => {
-                // на стартовом экране плашка ещё не показана, состояние применится при входе
                 if (!startScreen.classList.contains('hidden')) return;
                 creatorHud.classList.toggle('hidden', !e.target.checked);
             });
@@ -5277,7 +6067,6 @@
                         }
                         el._isAnimating = false;
                         el.textContent = input.value.trim();
-                        // клик по своей цитате вернёт одну из цитат конфига
                         el.classList.toggle('is-clickable', (el._textList || []).length > 0);
                     });
                 }
@@ -5291,7 +6080,6 @@
             });
             document.getElementById('debug-quotes-apply').addEventListener('click', applyCustomQuotes);
             document.getElementById('debug-quotes-cancel').addEventListener('click', () => quotesWindow.classList.remove('open'));
-            // клавиши из окна не доходят до плеера и консоли, чтобы можно было печатать «ё»
             quotesWindow.addEventListener('keydown', (e) => {
                 e.stopPropagation();
                 if (e.key === 'Escape') quotesWindow.classList.remove('open');
