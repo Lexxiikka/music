@@ -1708,6 +1708,15 @@
             margin: 0;
         }
 
+        #debug-seek-modal:has(#debug-subs-checkbox:not(:checked)) #debug-times-checkbox {
+            background: rgba(255, 45, 63, .2);
+            border-color: #ff2d3f;
+        }
+
+        #debug-seek-modal:has(#debug-subs-checkbox:not(:checked)) #debug-times-checkbox::after {
+            background: #ff2d3f;
+        }
+
         .dbg-head {
             display: flex;
             justify-content: space-between;
@@ -2912,7 +2921,8 @@
                     checked></label>
             <label class="dbg-row">Отображать текст песни<input type="checkbox" id="debug-subs-checkbox"
                     autocomplete="off" checked></label>
-            <label class="dbg-row">Отображать датаметки строк<input type="checkbox" id="debug-times-checkbox"></label>
+            <label class="dbg-row">Отображать датаметки строк<input type="checkbox" id="debug-times-checkbox"
+                    autocomplete="off"></label>
         </div>
         <div class="dbg-row">
             <button type="button" id="debug-show-secrets-btn">Показать секреты</button>
@@ -4731,7 +4741,8 @@
             let subsRafId = null;
             let parsedSubtitles = [];
             let builtSubtitlesTrackRef = null;
-            let activeSubIndex = -1;
+            let activeSubKey = '';
+            const reportedEndTimes = new Set();
             let currentTrackOffsetY = 0;
             let hasInitialOffset = false;
             let subsEnabled = true;
@@ -4771,7 +4782,8 @@
                         items.push({
                             time: t,
                             text: entry.text !== undefined && entry.text !== null ? String(entry.text) : '',
-                            glow: entry.glow || null
+                            glow: entry.glow || null,
+                            endRaw: entry.end_time
                         });
                     });
                 } else if (typeof raw === 'object') {
@@ -4783,7 +4795,8 @@
                             items.push({
                                 time: t,
                                 text: entry.text !== undefined && entry.text !== null ? String(entry.text) : '',
-                                glow: entry.glow || null
+                                glow: entry.glow || null,
+                                endRaw: entry.end_time
                             });
                         } else if (entry !== undefined && entry !== null) {
                             items.push({
@@ -4796,6 +4809,23 @@
                 }
 
                 items.sort((a, b) => a.time - b.time);
+                items.forEach((item, i) => {
+                    item.end = null;
+                    if (item.endRaw === undefined || item.endRaw === null || item.endRaw === '') return;
+                    const end = Number(item.endRaw);
+                    const limit = items[i + 2] ? items[i + 2].time : Infinity;
+                    if (Number.isFinite(end) && end > item.time && end < limit) {
+                        item.end = end;
+                        return;
+                    }
+                    const reason = !Number.isFinite(end) ? 'это не число'
+                        : end <= item.time ? 'он не позже начала строки'
+                            : `он должен быть меньше ${limit} (время строки через одну)`;
+                    const message = `${track.title || 'Без названия'}, строка ${item.time}: end_time "${item.endRaw}" проигнорирован, ${reason}`;
+                    if (reportedEndTimes.has(message)) return;
+                    reportedEndTimes.add(message);
+                    showError(message);
+                });
                 return items;
             }
 
@@ -4807,7 +4837,7 @@
                 builtSubtitlesTrackRef = track;
                 subsTrackEl.innerHTML = '';
                 parsedSubtitles = [];
-                activeSubIndex = -1;
+                activeSubKey = '';
                 hasInitialOffset = false;
 
                 const items = parseTrackSubtitles(track);
@@ -4837,6 +4867,7 @@
                         time: item.time,
                         text: item.text,
                         glow: item.glow,
+                        end: item.end,
                         el: lineEl
                     });
                 });
@@ -4858,22 +4889,24 @@
                 return ans;
             }
 
-            function updateActiveSubtitleClasses(newIdx) {
-                if (newIdx === activeSubIndex) return;
-                activeSubIndex = newIdx;
+            function updateActiveSubtitleClasses(idx, time) {
+                const active = [];
+                const previous = parsedSubtitles[idx - 1];
+                if (previous && previous.end !== null && time < previous.end) active.push(idx - 1);
+                const current = parsedSubtitles[idx];
+                if (current && (current.end === null || time < current.end)) active.push(idx);
+                const lit = active.filter(i => parsedSubtitles[i].text.trim());
 
-                const isPause = newIdx >= 0 && !String(parsedSubtitles[newIdx].text).trim();
+                const key = `${idx}:${lit.join(',')}`;
+                if (key === activeSubKey) return;
+                activeSubKey = key;
 
-                for (let i = 0; i < parsedSubtitles.length; i++) {
-                    const el = parsedSubtitles[i].el;
-                    const isActive = (newIdx >= 0 && !isPause && i === newIdx);
-                    const isNear = (newIdx >= 0 && !isPause && Math.abs(i - newIdx) === 1);
-                    const isPast = (newIdx >= 0 && i < newIdx);
-
+                parsedSubtitles.forEach(({ el }, i) => {
+                    const isActive = lit.includes(i);
                     el.classList.toggle('is-active', isActive);
-                    el.classList.toggle('is-near', isNear);
-                    el.classList.toggle('is-past', isPast);
-                }
+                    el.classList.toggle('is-near', !isActive && lit.some(a => Math.abs(i - a) === 1));
+                    el.classList.toggle('is-past', !isActive && i <= idx);
+                });
             }
 
             function getLineCenterY(idx) {
@@ -4889,7 +4922,7 @@
 
                 const currentTime = activeAudio.currentTime;
                 const firstTime = parsedSubtitles[0].time;
-                const lastTime = parsedSubtitles[parsedSubtitles.length - 1].time;
+                const lastTime = Math.max(...parsedSubtitles.slice(-2).map(line => line.end ?? line.time));
 
                 const isWithinWindow =
                     currentTime >= firstTime - SUBS_LEAD_IN &&
@@ -4898,7 +4931,7 @@
                 subsOverlayEl.classList.toggle('visible', isWithinWindow);
 
                 const idx = findSubtitleIndexAtTime(currentTime);
-                updateActiveSubtitleClasses(idx);
+                updateActiveSubtitleClasses(idx, currentTime);
 
                 const overlayHeight = subsOverlayEl.clientHeight || (window.innerHeight - 175);
                 const centerAnchor = overlayHeight * 0.5;
@@ -5587,8 +5620,12 @@
             function saveQueue() {
                 if (!queueOn || !queue.length) return;
                 try {
+                    if (queue.length < 2) {
+                        localStorage.removeItem(QUEUE_KEY);
+                        return;
+                    }
                     localStorage.setItem(QUEUE_KEY, JSON.stringify({ tracks: queue.map(i => trackKey(i.coord)), pos: Math.max(0, queuePos) }));
-                } catch (err) { /* хранилище недоступно */ }
+                } catch (err) { }
             }
 
             function loadSavedQueue() {
@@ -5597,7 +5634,10 @@
                     const byKey = new Map();
                     trackColumns.forEach((colArr, col) => colArr.forEach((node, row) => byKey.set(trackKey({ col, row }), { col, row })));
                     const keys = data.tracks.filter(k => byKey.has(k));
-                    if (!keys.length) return null;
+                    if (keys.length < 2) {
+                        localStorage.removeItem(QUEUE_KEY);
+                        return null;
+                    }
                     const pos = Math.min(keys.length - 1, data.tracks.slice(0, data.pos).filter(k => byKey.has(k)).length);
                     return { keys, pos, coords: keys.map(k => byKey.get(k)) };
                 } catch (err) {
@@ -5775,6 +5815,7 @@
 
             let debugTimeInterval = null;
             let debugVisible = false;
+            let applyDebugPrefs = () => { };
 
             function formatTime(seconds) {
                 if (!seconds || isNaN(seconds)) return '0.000';
@@ -5794,6 +5835,7 @@
 
             function showDebugTime() {
                 debugVisible = true;
+                applyDebugPrefs();
                 debugTimeDisplay.style.display = 'flex';
                 updateDebugTime();
                 if (debugTimeInterval) clearInterval(debugTimeInterval);
@@ -6041,7 +6083,7 @@
                 ['creator-top-text', 'creator-lower-text'].forEach((id) => {
                     const el = document.getElementById(id);
                     if (quotesRotationEnabled) el.classList.toggle('is-clickable', new Set(el._textList || []).size > 1);
-                    scheduleCreatorTextRotation(el);
+                    scheduleCreatorTextRotation(el); // при выключении только сбрасывает таймер
                 });
             });
 
@@ -6102,6 +6144,32 @@
             creatorSiteIcon.src = cached('assets/creator_site_icon.png');
             buildTrackCarousel();
             setupReady = true;
+            const DEBUG_KEY = 'orchestra-debug-v1';
+            let debugPrefs = {};
+            try {
+                debugPrefs = JSON.parse(localStorage.getItem(DEBUG_KEY)) || {};
+            } catch (err) { }
+            document.querySelectorAll('#debug-seek-modal input[type="checkbox"]').forEach((box) => {
+                box.addEventListener('change', (e) => {
+                    if (!e.isTrusted) return;
+                    debugPrefs[box.id] = box.checked;
+                    try {
+                        localStorage.setItem(DEBUG_KEY, JSON.stringify(debugPrefs));
+                    } catch (err) { }
+                });
+            });
+            let debugPrefsApplied = false;
+            applyDebugPrefs = () => {
+                if (debugPrefsApplied) return;
+                debugPrefsApplied = true;
+                document.querySelectorAll('#debug-seek-modal input[type="checkbox"]').forEach((box) => {
+                    const saved = debugPrefs[box.id];
+                    if (typeof saved !== 'boolean' || saved === box.checked) return;
+                    box.checked = saved;
+                    box.dispatchEvent(new Event('change'));
+                });
+            };
+            if (debugVisible) applyDebugPrefs();
             if (loadSavedQueue()) savedToast.classList.add('open');
             if (location.search) executeMiniConsoleCommand(location.search);
             tryBeginIntro();
