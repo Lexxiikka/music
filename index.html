@@ -1572,209 +1572,44 @@
             }
         }
 
-        #debug-time-display {
-            position: fixed;
-            top: 15px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 9999;
-            font-family: 'Courier New', monospace;
-            font-size: 18px;
-            color: #0f0;
-            background: rgba(0, 0, 0, 0.75);
-            padding: 6px 16px;
-            border-radius: 8px;
-            border: 1px solid rgba(0, 255, 0, 0.3);
-            backdrop-filter: blur(4px);
-            display: none;
-            align-items: center;
-            gap: 10px;
-            letter-spacing: 1px;
-            text-shadow: 0 0 6px rgba(0, 255, 0, 0.4);
-            transition: border-color 0.2s, box-shadow 0.2s;
-            min-width: 150px;
-            justify-content: center;
-            cursor: pointer;
-        }
-
-        #debug-time-display:hover {
-            border-color: rgba(0, 255, 0, 0.8);
-            box-shadow: 0 0 12px rgba(0, 255, 0, 0.3);
-        }
-
-        .debug-seek-btn {
-            background: rgba(0, 255, 0, 0.1);
-            border: 1px solid rgba(0, 255, 0, 0.3);
-            color: #0f0;
-            font-family: 'Courier New', monospace;
-            font-size: 14px;
-            font-weight: bold;
-            padding: 2px 8px;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: background 0.2s, transform 0.1s;
-        }
-
-        .debug-seek-btn:hover {
-            background: rgba(0, 255, 0, 0.25);
-        }
-
-        .debug-seek-btn:active {
-            transform: scale(0.95);
-        }
-
-        #debug-time-text {
-            min-width: 90px;
-            text-align: center;
-        }
-
-        #debug-seek-modal {
-            position: fixed;
-            top: 64px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 10000;
-            background: rgba(0, 0, 0, 0.9);
-            border: 1px solid rgba(0, 255, 0, 0.4);
-            border-radius: 12px;
-            padding: 20px 24px;
-            backdrop-filter: blur(10px);
-            display: none;
-            flex-direction: column;
-            align-items: stretch;
-            gap: 12px;
-            box-shadow: 0 0 30px rgba(0, 255, 0, 0.15);
-            min-width: 310px;
-        }
-
-        #debug-seek-modal.open {
-            display: flex;
-        }
-
-        #debug-seek-modal .modal-title {
-            font-family: 'Courier New', monospace;
-            font-size: 14px;
-            color: rgba(0, 255, 0, 0.7);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            text-align: center;
-        }
-
-        #debug-seek-input {
-            font-family: 'Courier New', monospace;
-            font-size: 22px;
-            background: rgba(0, 0, 0, 0.6);
-            border: 1px solid rgba(0, 255, 0, 0.3);
-            border-radius: 6px;
-            color: #0f0;
-            padding: 8px 14px;
-            width: 100%;
-            text-align: center;
-            outline: none;
-            letter-spacing: 2px;
-            transition: border-color 0.2s;
-        }
-
-        #debug-seek-input:focus {
-            border-color: rgba(0, 255, 0, 0.8);
-        }
-
-        #debug-seek-input::placeholder {
-            color: rgba(0, 255, 0, 0.25);
-        }
-
-        #debug-seek-modal .modal-hint {
-            font-family: 'Courier New', monospace;
-            font-size: 11px;
-            color: rgba(0, 255, 0, 0.35);
-            text-align: center;
-        }
-
-        .debug-subs-toggle {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 8px;
-            font-family: 'Courier New', monospace;
-            font-size: 13px;
-            color: rgba(0, 255, 0, 0.75);
-            cursor: pointer;
-            width: 100%;
-            white-space: nowrap;
-        }
-
-        .debug-subs-toggle input[type="checkbox"] {
-            width: 15px;
-            height: 15px;
-            margin: 0;
-            padding: 0;
-            flex-shrink: 0;
-            accent-color: #0f0;
-            cursor: pointer;
-        }
-
-        .debug-secrets-actions {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            width: 100%;
-        }
-
-        .debug-secret-btn {
-            font-family: 'Courier New', monospace;
-            font-size: 13px;
-            background: rgba(0, 255, 0, 0.1);
-            border: 1px solid rgba(0, 255, 0, 0.35);
-            border-radius: 6px;
-            color: #0f0;
-            padding: 7px 12px;
-            cursor: pointer;
-            transition: background 0.2s, border-color 0.2s, opacity 0.2s;
-            width: 100%;
-            text-align: center;
-        }
-
-        .debug-secret-btn:not(:disabled):hover {
-            background: rgba(0, 255, 0, 0.22);
-            border-color: rgba(0, 255, 0, 0.75);
-        }
-
-        .debug-secret-btn:disabled {
-            opacity: 0.35;
-            cursor: not-allowed;
-        }
-
-        #debug-seek-modal .modal-actions {
-            display: flex;
-            gap: 10px;
-            width: 100%;
-        }
-
-        #debug-seek-modal .modal-actions button {
-            flex: 1;
-            font-family: 'Courier New', monospace;
-            font-size: 13px;
-            background: rgba(0, 255, 0, 0.1);
-            border: 1px solid rgba(0, 255, 0, 0.3);
-            border-radius: 6px;
-            color: #0f0;
-            padding: 6px 12px;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        #debug-seek-modal .modal-actions button:hover {
-            background: rgba(0, 255, 0, 0.2);
-        }
-
-        #debug-seek-modal .modal-actions button.cancel {
-            color: rgba(255, 80, 80, 0.7);
-            border-color: rgba(255, 80, 80, 0.3);
-        }
-
-        #debug-seek-modal .modal-actions button.cancel:hover {
-            background: rgba(255, 80, 80, 0.15);
-        }
+        #debug-time-display { position: fixed; top: 15px; left: 50%; transform: translateX(-50%); z-index: 9999; display: none; align-items: center; justify-content: center; gap: 10px; padding: 6px 8px; min-width: 150px; font-size: 18px; color: #0f0; background: rgba(0,0,0,.8); border: 1px solid rgba(0,255,0,.3); border-radius: 99px; backdrop-filter: blur(6px); cursor: pointer; }
+        #debug-time-display:hover { border-color: rgba(0,255,0,.8); box-shadow: 0 0 12px rgba(0,255,0,.3); }
+        #debug-time-display, #debug-time-display *, #debug-seek-modal, #debug-seek-modal * { font-family: 'Courier New', monospace; }
+        #debug-time-text { min-width: 90px; text-align: center; letter-spacing: 1px; }
+        .debug-seek-btn, #debug-seek-modal button { background: rgba(0,255,0,.1); border: 1px solid rgba(0,255,0,.3); border-radius: 8px; color: #0f0; font-size: 13px; font-weight: bold; padding: 7px 12px; cursor: pointer; transition: background .2s, border-color .2s; }
+        .debug-seek-btn { min-width: 46px; border-radius: 99px; padding: 4px 10px; }
+        .debug-seek-btn:hover, #debug-seek-modal button:not(:disabled):hover { background: rgba(0,255,0,.22); border-color: rgba(0,255,0,.75); }
+        #debug-seek-modal button:disabled { opacity: .35; cursor: not-allowed; }
+        #debug-seek-modal { position: fixed; top: 66px; left: 50%; transform: translateX(-50%); z-index: 10000; width: 350px; max-height: calc(100vh - 80px); overflow-y: auto; display: none; flex-direction: column; gap: 12px; padding: 16px; color: #0f0; background: rgba(0,0,0,.9); border: 1px solid rgba(0,255,0,.4); border-radius: 14px; backdrop-filter: blur(10px); box-shadow: 0 0 30px rgba(0,255,0,.15); }
+        #debug-seek-modal.open { display: flex; }
+        #debug-quotes-window { position: absolute; inset: 0; display: none; flex-direction: column; justify-content: center; gap: 12px; padding: 16px; background: #000; border-radius: 14px; z-index: 2; }
+        #debug-quotes-window.open { display: flex; }
+        #creator-top-text:empty, #creator-lower-text:empty { display: block; min-width: 160px; min-height: 1.3em; cursor: pointer; }
+        .dbg-stepper { display: flex; gap: 6px; }
+        #debug-seek-modal .dbg-stepper button { width: 30px; padding: 4px 0; font-size: 16px; }
+        #debug-step-input { -moz-appearance: textfield; appearance: textfield; }
+        #debug-step-input::-webkit-inner-spin-button, #debug-step-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        .dbg-head { display: flex; justify-content: space-between; align-items: center; font-size: 14px; letter-spacing: 2px; color: rgba(0,255,0,.7); }
+        #debug-seek-modal #debug-seek-cancel { color: rgba(255,80,80,.8); border-color: rgba(255,80,80,.3); padding: 3px 9px; }
+        .dbg-box { display: flex; flex-direction: column; gap: 10px; padding: 10px; border: 1px solid rgba(0,255,0,.18); border-radius: 10px; }
+        .dbg-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; color: rgba(0,255,0,.75); }
+        .dbg-row > button { flex: 1; }
+        #debug-seek-modal input[type="text"], #debug-seek-modal input[type="number"] { min-width: 0; padding: 6px 10px; font-size: 16px; text-align: center; color: #0f0; background: rgba(0,0,0,.6); border: 1px solid rgba(0,255,0,.3); border-radius: 8px; outline: none; }
+        #debug-seek-modal input:focus { border-color: rgba(0,255,0,.8); }
+        #debug-seek-input { flex: 1; }
+        #debug-step-input { width: 70px; }
+        label.dbg-row { cursor: pointer; }
+        .dbg-row input[type="checkbox"] { appearance: none; -webkit-appearance: none; position: relative; flex-shrink: 0; width: 38px; height: 20px; border: 1px solid rgba(0,255,0,.35); border-radius: 99px; background: rgba(0,255,0,.06); cursor: pointer; transition: background .2s; }
+        .dbg-row input[type="checkbox"]::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: rgba(0,255,0,.5); transition: transform .2s, background .2s; }
+        .dbg-row input[type="checkbox"]:checked { background: rgba(0,255,0,.3); border-color: #0f0; }
+        .dbg-row input[type="checkbox"]:checked::after { transform: translateX(18px); background: #0f0; }
+        .dbg-row input[type="checkbox"]:focus-visible { outline: 2px solid #0f0; outline-offset: 2px; }
+        .show-times .subtitle-line { position: relative; padding-left: 110px; padding-right: 110px; }
+        .show-times .subtitle-line::before { content: attr(data-time); position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font: 16px 'Courier New', monospace; letter-spacing: 0; color: #0f0; }
+        #prev-btn.cd-denied path, #next-btn.cd-denied path { fill: #ff2d3f !important; }
+        .q-play.cd-denied .q-ico { stroke: #ff2d3f !important; }
+        #qt-play.cd-denied, #track-ready-play.cd-denied { background: rgba(255,45,63,.55) !important; border-color: #ff2d3f !important; }
+        .track-card.cd-denied .track-icon-frame { border-color: #ff2d3f !important; box-shadow: 0 0 25px #ff2d3f !important; }
 
         #error-toasts {
             position: fixed;
@@ -1876,6 +1711,29 @@
         #queue-list .q-title, #queue-list .q-artist { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.35; }
         #queue-list .q-title { color: #fff; }
         #queue-list .q-artist { color: #e6e6e6; }
+        #queue-panel #restore-toast { position: static; transform: none; width: auto; max-width: none; margin-top: auto; flex-shrink: 0; box-shadow: none; text-align: center; font-size: 14px; }
+        #queue-panel #restore-toast { overflow: hidden; max-height: 160px; transition: opacity .4s ease, transform .4s ease, max-height .4s ease, padding .4s ease, border-width .4s ease, visibility .4s; }
+        #queue-panel #restore-toast:not(.open) { max-height: 0; padding-top: 0; padding-bottom: 0; border-width: 0; transform: translateY(16px); }
+        #queue-toast-info { flex-basis: 100%; display: flex; justify-content: center; align-items: center; gap: 8px; min-width: 0; }
+        #queue-toast-track { max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #e6e6e6; }
+        #queue-toast-count { padding: 1px 9px; border-radius: 99px; background: #7c00ff; color: #fff; font-size: 13px; }
+        #queue-toast-count[hidden] { display: none; }
+        #queue-toast.bump { animation: q-bump .45s ease; }
+        #queue-toast.bump #queue-toast-track, #queue-toast.bump #queue-toast-count { animation: q-rise .45s ease; }
+        @keyframes q-bump { 35% { scale: 1.07; box-shadow: 0 0 34px #7c00ff; border-color: #00d255; } }
+        @keyframes q-rise { from { opacity: 0; translate: 0 12px; } }
+        #queue-list li.added { animation: q-added 1.2s ease; }
+        @keyframes q-added { from { background: rgba(0,210,85,.45); border-color: #00d255; translate: 24px 0; } 30% { translate: 0 0; } }
+        #queue-list { overflow-x: hidden; }
+        html body #queue-toast.q-pop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; width: 340px; max-width: 340px; padding: 10px 12px 12px; }
+        #queue-toast-text, #queue-toast-info { grid-column: 1 / -1; }
+        #queue-toast-text { height: 40px; padding: 0 22px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 14px; line-height: 20px; }
+        #queue-toast-info { height: 22px; }
+        #queue-toast-track { max-width: none; font-size: 14px; }
+        #queue-toast #qt-play, #queue-toast #qt-order { height: 34px; padding: 0 4px; font-size: 13px; white-space: nowrap; }
+        #queue-toast #qt-close { position: absolute; top: 4px; right: 6px; padding: 2px 8px; background: none; border: 0; font-size: 18px; }
+        #queue-list li { position: relative; flex-shrink: 0; }
+        #queue-list .track-load-bar { position: absolute; left: 8px; right: 8px; bottom: 1px; width: auto; height: 5px; margin: 0; }
         #queue-hint { font-size: 14px; text-align: center; color: #d38ee7; }
         .q-check { visibility: hidden; }
         [aria-checked="true"] .q-check { visibility: visible; }
@@ -1883,8 +1741,8 @@
         #player-load-label.visible ~ #mode-toast { bottom: calc(100% + 54px); }
         #more-menu.open ~ #mode-toast { bottom: calc(100% + 290px); }
         #queue-note { position: fixed; right: 24px; top: 57%; max-width: 300px; padding: 11px 16px; font-size: 14px; z-index: 33; cursor: pointer; }
-        #queue-btn { position: fixed; right: 24px; top: 68%; width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 31; }
-        #queue-btn .q-ico { width: 28px; height: 28px; }
+        #queue-btn { position: fixed; right: 27px; top: 27px; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 31; }
+        #queue-btn .q-ico { width: 22px; height: 22px; }
         #queue-panel { position: fixed; top: 16px; bottom: 16px; right: 16px; width: 340px; padding: 14px; display: flex; flex-direction: column; gap: 10px; z-index: 34; transform: translateX(24px); }
         #queue-panel { opacity: 1; transform: translateX(calc(100% + 40px)); transition: transform .35s ease, visibility .35s; }
         #queue-panel.open { transform: none; }
@@ -1901,9 +1759,12 @@
         .drag-arrow, #queue-list li.dragging .drag-grip { display: none; }
         #queue-list li.dragging .drag-arrow { display: inline; stroke: #ff2d3f; }
         #queue-list span { overflow-wrap: anywhere; font-size: 14px; }
-        #queue-toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); width: max-content; max-width: 92vw; padding: 10px 14px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; z-index: 10000; }
-        #queue-toast button { color: #fff; background: rgba(103,100,240,.18); border: 1px solid #7c00ff; border-radius: 99px; padding: 7px 14px; cursor: pointer; }
-        #queue-toast button:hover { background: rgba(124,0,255,.4); }
+        #restore-toast, #queue-toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); width: max-content; max-width: 92vw; padding: 10px 14px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; z-index: 10000; }
+        #saved-toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); width: max-content; max-width: 92vw; padding: 10px 14px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; z-index: 10000; animation: saved-pulse 1.8s ease-in-out infinite; }
+        @keyframes saved-pulse { 0%, 100% { box-shadow: 0 4px 10px rgba(124,0,255,.35); } 50% { box-shadow: 0 12px 34px #7c00ff; } }
+        body.site-pending #saved-toast { visibility: hidden; }
+        #saved-toast button, #restore-toast button, #queue-toast button { color: #fff; background: rgba(103,100,240,.18); border: 1px solid #7c00ff; border-radius: 99px; padding: 7px 14px; cursor: pointer; }
+        #saved-toast button:hover, #restore-toast button:hover, #queue-toast button:hover { background: rgba(124,0,255,.4); }
 
         @media (max-width: 700px) {
             * {
@@ -2220,39 +2081,55 @@
         <div class="q-head">Очередь<button type="button" class="q-btn" id="queue-close" title="Закрыть очередь"><svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
         <ul id="queue-list"></ul>
         <p id="queue-hint" hidden>Вы можете добавить в очередь другие треки в меню</p>
+        <div id="restore-toast" class="q-pop" role="status">
+            <span>Была восстановлена предыдущая очередь</span>
+            <button type="button" id="restore-clear" title="Убрать из очереди всё, кроме текущего трека">Очистить</button>
+        </div>
     </aside>
+    <div id="saved-toast" class="q-pop" role="status">
+        <span>У вас есть сохраненная очередь</span>
+        <button type="button" id="saved-play" title="Восстановить очередь и включить трек, на котором остановились">Воспроизвести</button>
+        <button type="button" id="saved-close" title="Закрыть уведомление">×</button>
+    </div>
     <div id="queue-toast" class="q-pop" role="status">
         <span id="queue-toast-text"></span>
+        <div id="queue-toast-info"><span id="queue-toast-track"></span><b id="queue-toast-count" title="Добавлено подряд" hidden></b></div>
         <button type="button" id="qt-play" title="Запустить этот трек, как только он загрузится">Воспроизвести сейчас</button>
         <button type="button" id="qt-order"></button>
         <button type="button" id="qt-close" title="Убрать уведомление">×</button>
     </div>
 
-    <div id="debug-time-display">
-        <button type="button" id="debug-seek-back" class="debug-seek-btn" title="Назад 5 сек">-5</button>
+    <div id="debug-time-display" title="Нажмите на время, чтобы открыть меню">
+        <button type="button" id="debug-seek-back" class="debug-seek-btn">-5</button>
         <span id="debug-time-text">0.000</span>
-        <button type="button" id="debug-seek-forward" class="debug-seek-btn" title="Вперед 5 сек">+5</button>
+        <button type="button" id="debug-seek-forward" class="debug-seek-btn">+5</button>
     </div>
     <div id="debug-seek-modal">
-        <div class="modal-title">Перемотка (секунды)</div>
-        <input type="text" id="debug-seek-input" placeholder="90" maxlength="10">
-        <label class="debug-subs-toggle">
-            <input type="checkbox" id="debug-subs-checkbox">
-            <span>Отключить цитаты</span>
-        </label>
-        <label class="debug-subs-toggle">
-            <input type="checkbox" id="debug-creator-checkbox">
-            <span>Отключить плашку создателя</span>
-        </label>
-        <div class="debug-secrets-actions">
-            <button type="button" id="debug-replay-spoiler-btn" class="debug-secret-btn">Повторить спойлер</button>
-            <button type="button" id="debug-show-secrets-btn" class="debug-secret-btn">Показать все секреты</button>
-            <button type="button" id="debug-hide-secrets-btn" class="debug-secret-btn">Скрыть все секреты</button>
+        <div class="dbg-head">debug<button type="button" id="debug-seek-cancel" title="Закрыть (Esc)">×</button></div>
+        <div class="dbg-box">
+            <div class="dbg-row"><input type="text" id="debug-seek-input" placeholder="секунда" maxlength="10" aria-label="Перемотать к секунде"><button type="button" id="debug-seek-apply" style="flex:none">Перемотать</button></div>
+            <div class="dbg-row">Шаг кнопок, сек<span class="dbg-stepper"><button type="button" data-step="-1" title="Уменьшить шаг">−</button><input type="number" id="debug-step-input" min="0.1" step="any" value="5"><button type="button" data-step="1" title="Увеличить шаг">+</button></span></div>
         </div>
-        <div class="modal-hint">Enter — перемотать, Esc — закрыть</div>
-        <div class="modal-actions">
-            <button type="button" class="cancel" id="debug-seek-cancel">Отмена</button>
-            <button type="button" id="debug-seek-apply">Перемотать</button>
+        <div class="dbg-box">
+            <label class="dbg-row">Отображать плашку автора<input type="checkbox" id="debug-creator-checkbox" autocomplete="off" checked></label>
+            <label class="dbg-row">Смена цитат<input type="checkbox" id="debug-quotes-checkbox" autocomplete="off" checked></label>
+            <label class="dbg-row">Отображать текст песни<input type="checkbox" id="debug-subs-checkbox" autocomplete="off" checked></label>
+            <label class="dbg-row">Отображать датаметки строк<input type="checkbox" id="debug-times-checkbox"></label>
+        </div>
+        <div class="dbg-row">
+            <button type="button" id="debug-show-secrets-btn">Показать секреты</button>
+            <button type="button" id="debug-hide-secrets-btn">Скрыть секреты</button>
+        </div>
+        <button type="button" id="debug-custom-quotes-btn">Поставить свои цитаты</button>
+        <button type="button" id="debug-close-all" title="Убрать меню и плашку со временем">Отключить дебаг</button>
+        <div id="debug-quotes-window">
+            <div class="dbg-head">СВОИ ЦИТАТЫ</div>
+            <input type="text" id="debug-quote-top" placeholder="Верхняя цитата" maxlength="120" autocomplete="off">
+            <input type="text" id="debug-quote-lower" placeholder="Нижняя цитата" maxlength="120" autocomplete="off">
+            <div class="dbg-row">
+                <button type="button" id="debug-quotes-apply">Применить</button>
+                <button type="button" id="debug-quotes-cancel">Отмена</button>
+            </div>
         </div>
     </div>
 
@@ -2268,12 +2145,6 @@
         let musicList = [];
         let trackColumns = [];
         let creatorInfo = null;
-
-        const urlParams = new URLSearchParams(location.search);
-        let aalEnabled = urlParams.has('aal');
-        let lexEnabled = urlParams.has('lex');
-        let debugEnabled = urlParams.has('debug') || lexEnabled;
-        let debugShowAllNextTracks = aalEnabled || lexEnabled;
 
         const assetCache = new Map();
         const failedAssets = [];
@@ -2524,7 +2395,7 @@
 
         function isNodeVisibleInMenu(node) {
             if (!node) return false;
-            return !node.isNextTrack || node.unlocked || aalEnabled || debugShowAllNextTracks;
+            return !node.isNextTrack || node.unlocked;
         }
 
         function getVisibleRowsCount(col) {
@@ -2590,13 +2461,15 @@
             return seconds * 1000;
         }
 
+        let quotesRotationEnabled = true;
+
         function scheduleCreatorTextRotation(el) {
             if (el._rotateTimer) {
                 clearTimeout(el._rotateTimer);
                 el._rotateTimer = null;
             }
             const items = el._textList || [];
-            if (new Set(items).size <= 1) return;
+            if (!quotesRotationEnabled || new Set(items).size <= 1) return;
 
             el._rotateTimer = setTimeout(() => {
                 el._rotateTimer = null;
@@ -2606,7 +2479,7 @@
 
         function rotateCreatorTextElement(el) {
             const items = el._textList || [];
-            if (new Set(items).size <= 1 || el._isAnimating) return;
+            if (!items.length || el._isAnimating) return;
 
             const nextText = pickRandomText(items, el.textContent);
             if (nextText === el.textContent) {
@@ -2663,7 +2536,7 @@
             [topEl, lowerEl].forEach((el) => {
                 if (!el) return;
                 const items = el._textList || [];
-                if (new Set(items).size > 1) {
+                if (quotesRotationEnabled && new Set(items).size > 1) {
                     el.textContent = pickRandomText(items, el.textContent);
                 }
                 scheduleCreatorTextRotation(el);
@@ -2871,7 +2744,6 @@
             const debugSeekModal = document.getElementById('debug-seek-modal');
             const debugSeekInput = document.getElementById('debug-seek-input');
             const debugTimeText = document.getElementById('debug-time-text');
-            const debugReplaySpoilerBtn = document.getElementById('debug-replay-spoiler-btn');
             const debugShowSecretsBtn = document.getElementById('debug-show-secrets-btn');
             const debugHideSecretsBtn = document.getElementById('debug-hide-secrets-btn');
 
@@ -2959,6 +2831,17 @@
             let playMode = 'auto';
             let queueOn = false, queue = [], queuePos = -1, onCurrent = false;
             let queueTarget = null, addFirst = false, queueUid = 0, loopQueue = false;
+            const SWITCH_COOLDOWN_MS = 1200;
+            let lastSwitchAt = -SWITCH_COOLDOWN_MS;
+
+            function onCooldown(el) {
+                if (performance.now() - lastSwitchAt >= SWITCH_COOLDOWN_MS && !bgTimeline) return false;
+                if (el) {
+                    el.classList.add('cd-denied');
+                    setTimeout(() => el.classList.remove('cd-denied'), 450);
+                }
+                return true;
+            }
 
             function getCurrentTrack() {
                 const node = getTrackNode(currentTrackCoord);
@@ -2984,7 +2867,7 @@
 
             function canReplayCurrentSpoiler() {
                 const track = getCurrentTrack();
-                return Boolean(hasPlayedAnyTrack && isPlaying && !activeAudio.paused && hasTrackSpoiler(track));
+                return Boolean(hasPlayedAnyTrack && !spoilerState.active && hasTrackSpoiler(track));
             }
 
             function syncCreatorBadgeReplayState() {
@@ -2992,9 +2875,6 @@
             }
 
             function updateDebugReplaySpoilerButtonState() {
-                if (!debugReplaySpoilerBtn) return;
-                const track = getCurrentTrack();
-                debugReplaySpoilerBtn.disabled = !hasPlayedAnyTrack || !hasTrackSpoiler(track);
                 syncCreatorBadgeReplayState();
             }
 
@@ -3267,25 +3147,7 @@
             }
 
             function updateDebugSecretsButtonsState() {
-                if (!debugShowSecretsBtn || !debugHideSecretsBtn) return;
-                const secretNodes = [];
-                trackColumns.forEach(colArr => {
-                    colArr.forEach(node => {
-                        if (node.isNextTrack) secretNodes.push(node);
-                    });
-                });
-
-                if (secretNodes.length === 0) {
-                    debugShowSecretsBtn.disabled = true;
-                    debugHideSecretsBtn.disabled = true;
-                    return;
-                }
-
-                const anyHidden = secretNodes.some(node => !isNodeVisibleInMenu(node));
-                const anyHideable = !aalEnabled && secretNodes.some(node => !node.unlocked && isNodeVisibleInMenu(node));
-
-                debugShowSecretsBtn.disabled = !anyHidden;
-                debugHideSecretsBtn.disabled = !anyHideable;
+                // кнопки секретов доступны всегда
             }
 
             function updateNavTooltips(baseCoord = currentTrackCoord) {
@@ -3737,7 +3599,10 @@
 
             [audio1, audio2].forEach((a) => {
                 a.addEventListener('pause', () => {
-                    if (a === activeAudio && !a.ended && !isCrossfading) setBgPlayback(false);
+                    if (a === activeAudio && !a.ended && !isCrossfading) {
+                        setBgPlayback(false);
+                        finishCreatorSpoiler();
+                    }
                 });
                 a.addEventListener('play', () => {
                     if (a === activeAudio && isPlaying) setBgPlayback(true);
@@ -4054,6 +3919,8 @@
                     return;
                 }
 
+                if (onCooldown(getTrackNode(coord)?.cardRef?.card)) return;
+
                 const dir = (coord.col < currentTrackCoord.col || (coord.col === currentTrackCoord.col && coord.row < currentTrackCoord.row))
                     ? 'prev'
                     : 'next';
@@ -4157,6 +4024,7 @@
                     const lineEl = document.createElement('div');
                     lineEl.className = 'subtitle-line';
                     lineEl.textContent = item.text;
+                    lineEl.dataset.time = item.time;
 
                     const glowVal = buildGlowValue(item.glow);
                     if (glowVal) {
@@ -4386,6 +4254,7 @@
                 if (readyJob) hideReadyToast();
 
                 isCrossfading = true;
+                lastSwitchAt = performance.now();
                 currentTrackCoord = { col: coord.col, row: coord.row };
                 hasPlayedAnyTrack = true;
                 syncQueue(coord);
@@ -4469,7 +4338,7 @@
                     setPauseState(true);
                     updateSelectorBackgroundState();
                     stopSubsChecker(false);
-                    pauseCreatorSpoiler();
+                    finishCreatorSpoiler();
                 }
             }
 
@@ -4564,6 +4433,7 @@
 
             readyToastCloseBtn.addEventListener('click', hideReadyToast);
             readyToastPlayBtn.addEventListener('click', () => {
+                if (onCooldown(readyToastPlayBtn)) return;
                 const job = readyJob;
                 hideReadyToast();
                 if (!job) return;
@@ -4600,6 +4470,7 @@
                 if (!node) return;
                 targetCoord = { col: coord.col, row: coord.row };
                 ++loadToken;
+                document.getElementById('saved-toast').classList.remove('open');
 
                 if (activeLoad) cancelLoadJob(activeLoad);
                 Array.from(loadJobs).forEach((j) => {
@@ -4725,8 +4596,8 @@
             audio2.addEventListener('ended', handleAudioEnded);
 
             playPauseBtn.addEventListener('click', togglePlayPause);
-            nextBtn.addEventListener('click', playNext);
-            prevBtn.addEventListener('click', playPrev);
+            nextBtn.addEventListener('click', () => { if (!onCooldown(nextBtn)) playNext(); });
+            prevBtn.addEventListener('click', () => { if (!onCooldown(prevBtn)) playPrev(); });
             document.querySelectorAll('.nav-btn-wrap').forEach((wrap) => {
                 const btn = wrap.querySelector('button');
                 if (btn) {
@@ -4839,6 +4710,7 @@
             }
 
             function renderQueue() {
+                const scrollTop = queueList.scrollTop;
                 queueList.innerHTML = '';
                 queue.forEach((item, i) => {
                     const li = document.createElement('li');
@@ -4863,7 +4735,7 @@
                         paintPlayButton(btn);
                         btn.addEventListener('click', () => { btn.blur(); togglePlayPause(); });
                     } else {
-                        li.querySelector('.q-play').addEventListener('click', () => playQueued(item, i > queuePos ? 'next' : 'prev'));
+                        li.querySelector('.q-play').addEventListener('click', (e) => onCooldown(e.currentTarget) || playQueued(item, i > queuePos ? 'next' : 'prev'));
                         li.querySelector('.q-del').addEventListener('click', () => removeItem(item));
                     }
                     li.addEventListener('dragstart', (e) => {
@@ -4880,6 +4752,8 @@
                     paintLoad(item);
                 });
                 $('queue-hint').hidden = queue.length !== 1;
+                queueList.scrollTop = scrollTop;
+                saveQueue();
                 updateNavTooltips(currentTrackCoord);
             }
 
@@ -4906,34 +4780,125 @@
                 queueMicrotask(renderQueue);
             }
 
+            const QUEUE_KEY = 'orchestra-queue-v1';
+            const savedToast = $('saved-toast');
+
+            // Ключ трека: поле id из конфига, а без него путь к аудиофайлу
+            function trackKey(coord) {
+                const track = getTrackNode(coord).track;
+                return track.id || track.audio;
+            }
+
+            function saveQueue() {
+                if (!queueOn || !queue.length) return;
+                try {
+                    localStorage.setItem(QUEUE_KEY, JSON.stringify({ tracks: queue.map(i => trackKey(i.coord)), pos: Math.max(0, queuePos) }));
+                } catch (err) { /* хранилище недоступно */ }
+            }
+
+            function loadSavedQueue() {
+                try {
+                    const data = JSON.parse(localStorage.getItem(QUEUE_KEY));
+                    const byKey = new Map();
+                    trackColumns.forEach((colArr, col) => colArr.forEach((node, row) => byKey.set(trackKey({ col, row }), { col, row })));
+                    const keys = data.tracks.filter(k => byKey.has(k));
+                    if (!keys.length) return null;
+                    const pos = Math.min(keys.length - 1, data.tracks.slice(0, data.pos).filter(k => byKey.has(k)).length);
+                    return { keys, pos, coords: keys.map(k => byKey.get(k)) };
+                } catch (err) {
+                    return null;
+                }
+            }
+
+            function playSavedQueue() {
+                const saved = loadSavedQueue();
+                savedToast.classList.remove('open');
+                if (!saved) return;
+                queueOn = true;
+                queue = saved.coords.map(makeItem);
+                queuePos = saved.pos;
+                onCurrent = true;
+                playMode = 'auto';
+                loopQueue = true;
+                queueBtn.classList.add('open');
+                syncModeUI();
+                renderQueue();
+                setPanel(true);
+                playQueued(queue[queuePos], 'next');
+            }
+            $('saved-play').addEventListener('click', playSavedQueue);
+            $('saved-close').addEventListener('click', () => savedToast.classList.remove('open'));
+
+            let restored = false;
+            $('restore-clear').addEventListener('click', () => {
+                $('restore-toast').classList.remove('open');
+                if (!queueOn) return;
+                const current = queue[queuePos];
+                if (!current) return;
+                if (activeLoad && queueTarget && queueTarget !== current) {
+                    cancelLoadJob(activeLoad);
+                    hidePlayerLoadBar();
+                }
+                queueTarget = null;
+                queue = [current];
+                queuePos = 0;
+                renderQueue();
+            });
+
             function toggleQueue() {
                 if (!queueOn && !hasPlayedAnyTrack) return;
                 queueOn = !queueOn;
                 queueTarget = null;
                 if (queueOn) {
-                    const next = { col: currentTrackCoord.col, row: currentTrackCoord.row + 1 };
-                    queue = [makeItem(currentTrackCoord)];
-                    if (playMode !== 'repeat' && getTrackNode(next)) queue.push(makeItem(next));
-                    queuePos = 0;
+                    const saved = loadSavedQueue();
+                    restored = false;
+                    const key = trackKey(currentTrackCoord);
+                    if (saved && saved.keys.includes(key)) {
+                        queue = saved.coords.map(makeItem);
+                        queuePos = saved.keys[saved.pos] === key ? saved.pos : saved.keys.indexOf(key);
+                        restored = true;
+                    } else {
+                        const next = { col: currentTrackCoord.col, row: currentTrackCoord.row + 1 };
+                        queue = [makeItem(currentTrackCoord)];
+                        if (playMode !== 'repeat' && getTrackNode(next)) queue.push(makeItem(next));
+                        queuePos = 0;
+                    }
                     onCurrent = true;
                     playMode = 'auto';
+                    loopQueue = true;
                 } else {
                     queue = [];
                     loopQueue = false;
                     setPanel(false);
                     queueToast.classList.remove('open');
+                    $('restore-toast').classList.remove('open');
                 }
                 queueBtn.classList.toggle('open', queueOn);
                 syncModeUI();
                 renderQueue();
                 showQueueNote(queueOn ? 'Своя очередь включена' : 'Своя очередь выключена');
+                if (queueOn) {
+                    setPanel(true);
+                    if (restored) {
+                        queueToast.classList.remove('open');
+                        flash($('restore-toast'), 10000);
+                    }
+                }
             }
+
+            let addStreak = 0;
 
             function showQueueToast(text) {
                 const order = $('qt-order');
                 order.textContent = addFirst ? 'Добавлять в конец' : 'Добавлять в начало';
                 order.title = addFirst ? 'Следующие песни ставить в конец очереди' : 'Следующие песни ставить сразу после текущей';
                 $('queue-toast-text').textContent = text;
+                const count = $('queue-toast-count');
+                $('queue-toast-track').textContent = lastAdded ? trackLabel(getTrackNode(lastAdded.coord).track) : '';
+                $('queue-toast-track').title = $('queue-toast-track').textContent;
+                count.textContent = `+${addStreak}`;
+                count.hidden = addStreak < 2;
+                $('restore-toast').classList.remove('open');
                 hideReadyToast();
                 flash(queueToast, 6000);
             }
@@ -4942,7 +4907,15 @@
                 lastAdded = makeItem(coord);
                 queue.splice(addFirst ? queuePos + 1 : queue.length, 0, lastAdded);
                 renderQueue();
+                addStreak = queueToast.classList.contains('open') ? addStreak + 1 : 1;
                 showQueueToast(`Песня добавлена в ${addFirst ? 'начало' : 'конец'} очереди`);
+
+                // перезапуск анимации на каждое добавление
+                queueToast.classList.remove('bump');
+                void queueToast.offsetWidth;
+                queueToast.classList.add('bump');
+                const li = queueList.querySelector(`li[data-id="${lastAdded.id}"]`);
+                li.classList.add('added');
             }
 
             $('qt-order').addEventListener('click', () => {
@@ -4951,6 +4924,7 @@
                 showQueueToast(`Песни теперь будут добавляться в ${addFirst ? 'начало' : 'конец'} очереди`);
             });
             $('qt-play').addEventListener('click', () => {
+                if (onCooldown($('qt-play'))) return;
                 queueToast.classList.remove('open');
                 if (moveItem(lastAdded, true)) playQueued(lastAdded, 'next');
             });
@@ -4983,7 +4957,6 @@
             }, true);
             syncModeUI();
 
-            const debugCreatorCheckbox = document.getElementById('debug-creator-checkbox');
 
             function handleStartScreenClick() {
                 if (!siteReady || siteStarted) return;
@@ -4994,7 +4967,7 @@
                 startScreen.classList.add('hidden');
                 document.body.classList.remove('site-pending');
                 setTimeout(() => introBg.remove(), 450);
-                creatorHud.classList.toggle('hidden', debugCreatorCheckbox.checked);
+                creatorHud.classList.toggle('hidden', !document.getElementById('debug-creator-checkbox').checked);
                 if (trackColumns.length > 0) {
                     openTrackSelector({ col: 0, row: 0 });
                 } else {
@@ -5060,12 +5033,13 @@
 
             function closeSeekModal() {
                 debugSeekModal.classList.remove('open');
+                document.getElementById('debug-quotes-window').classList.remove('open');
             }
 
             function applySeek() {
                 const val = debugSeekInput.value.trim();
                 if (!val) { closeSeekModal(); return; }
-                const seconds = parseInt(val, 10);
+                const seconds = parseFloat(val);
                 if (isNaN(seconds) || seconds < 0) { closeSeekModal(); return; }
                 const audio = activeAudio;
                 if (audio && audio.duration && !isNaN(audio.duration)) {
@@ -5074,27 +5048,25 @@
                 closeSeekModal();
             }
 
-            debugReplaySpoilerBtn.addEventListener('click', () => {
-                if (debugReplaySpoilerBtn.disabled) return;
-                const track = getCurrentTrack();
-                if (!hasTrackSpoiler(track)) return;
-                startCreatorSpoiler(track);
-                if (!isPlaying || activeAudio.paused) {
-                    pauseCreatorSpoiler();
-                }
-            });
-
-            debugShowSecretsBtn.addEventListener('click', () => {
-                if (debugShowSecretsBtn.disabled) return;
-                debugShowAllNextTracks = true;
+            // Проход по всем секретам. Играющий, загружаемый и стоящие в очереди не скрываются
+            let secretsOpened = false;
+            function setSecrets(visible) {
+                secretsOpened = visible;
+                const coords = queue.map(item => item.coord);
+                if (hasPlayedAnyTrack) coords.push(currentTrackCoord);
+                loadJobs.forEach(job => coords.push(job.coord));
+                trackColumns.forEach((colArr, col) => {
+                    // строки выше защищённой тоже не трогаем, чтобы в колонке не было разрывов
+                    const keep = Math.max(-1, ...coords.filter(c => c.col === col).map(c => c.row));
+                    colArr.forEach((node, row) => {
+                        if (node.isNextTrack && (visible || row > keep)) node.unlocked = visible;
+                    });
+                });
                 syncCarouselVisibility();
-            });
-
-            debugHideSecretsBtn.addEventListener('click', () => {
-                if (debugHideSecretsBtn.disabled) return;
-                debugShowAllNextTracks = false;
-                syncCarouselVisibility();
-            });
+            }
+            debugShowSecretsBtn.addEventListener('click', () => setSecrets(true));
+            debugHideSecretsBtn.addEventListener('click', () => setSecrets(false));
+            document.getElementById('debug-close-all').addEventListener('click', () => hideDebugTime());
 
             function openMiniConsole() {
                 miniConsoleInput.value = '';
@@ -5115,29 +5087,21 @@
                     .filter(Boolean);
 
                 if (tokens.length === 0) {
-                    aalEnabled = false;
-                    lexEnabled = false;
-                    debugEnabled = false;
-                    debugShowAllNextTracks = false;
                     hideDebugTime();
-                    syncCarouselVisibility();
+                    setSecrets(false);
                     return;
                 }
 
+                // повторный ввод команды отменяет её действие
                 tokens.forEach((cmd) => {
                     if (cmd === 'debug') {
-                        debugEnabled = true;
-                        showDebugTime();
+                        debugVisible ? hideDebugTime() : showDebugTime();
                     } else if (cmd === 'aal') {
-                        aalEnabled = true;
-                        debugShowAllNextTracks = true;
-                        syncCarouselVisibility();
+                        setSecrets(!secretsOpened);
                     } else if (cmd === 'lex') {
-                        lexEnabled = true;
-                        debugEnabled = true;
-                        debugShowAllNextTracks = true;
-                        showDebugTime();
-                        syncCarouselVisibility();
+                        const enable = !(debugVisible && secretsOpened);
+                        enable ? showDebugTime() : hideDebugTime();
+                        setSecrets(enable);
                     }
                 });
             }
@@ -5185,13 +5149,9 @@
                     return;
                 }
 
-                if (debugEnabled && (e.code === 'F3' || (e.code === 'KeyD' && e.ctrlKey && e.shiftKey))) {
+                if (debugVisible && (e.code === 'F3' || (e.code === 'KeyD' && e.ctrlKey && e.shiftKey))) {
                     e.preventDefault();
-                    if (debugVisible) {
-                        hideDebugTime();
-                    } else {
-                        showDebugTime();
-                    }
+                    hideDebugTime();
                     return;
                 }
 
@@ -5199,7 +5159,7 @@
                     if (e.key === 'Escape' && debugSeekModal.classList.contains('open')) {
                         closeSeekModal();
                     }
-                    if (e.key === 'Enter' && debugSeekModal.classList.contains('open')) {
+                    if (e.key === 'Enter' && document.activeElement === debugSeekInput) {
                         applySeek();
                     }
                     return;
@@ -5250,37 +5210,101 @@
                 openSeekModal();
             });
 
-            document.getElementById('debug-seek-back').addEventListener('click', (e) => {
-                e.stopPropagation();
+            const stepInput = document.getElementById('debug-step-input');
+            const stepBack = document.getElementById('debug-seek-back');
+            const stepForward = document.getElementById('debug-seek-forward');
+            let seekStep = 5;
+            function setSeekStep() {
+                const value = parseFloat(stepInput.value);
+                if (value > 0) seekStep = value;
+                stepBack.textContent = `-${seekStep}`;
+                stepForward.textContent = `+${seekStep}`;
+                stepBack.title = `Назад ${seekStep} сек`;
+                stepForward.title = `Вперед ${seekStep} сек`;
+            }
+            function seekBy(delta) {
                 const audio = activeAudio;
-                if (audio && audio.duration && !isNaN(audio.duration)) {
-                    audio.currentTime = Math.max(0, audio.currentTime - 5);
-                }
-            });
-
-            document.getElementById('debug-seek-forward').addEventListener('click', (e) => {
-                e.stopPropagation();
-                const audio = activeAudio;
-                if (audio && audio.duration && !isNaN(audio.duration)) {
-                    audio.currentTime = Math.min(audio.duration, audio.currentTime + 5);
-                }
+                if (audio && audio.duration) audio.currentTime = Math.min(audio.duration, Math.max(0, audio.currentTime + delta));
+            }
+            document.querySelectorAll('.dbg-stepper button').forEach((btn) => btn.addEventListener('click', () => {
+                const next = seekStep + Number(btn.dataset.step);
+                if (next <= 0) return;
+                stepInput.value = Math.round(next * 100) / 100;
+                setSeekStep();
+            }));
+            stepInput.addEventListener('input', setSeekStep);
+            stepInput.addEventListener('change', () => { setSeekStep(); stepInput.value = seekStep; });
+            stepBack.addEventListener('click', (e) => { e.stopPropagation(); seekBy(-seekStep); });
+            stepForward.addEventListener('click', (e) => { e.stopPropagation(); seekBy(seekStep); });
+            setSeekStep();
+            document.getElementById('debug-times-checkbox').addEventListener('change', (e) => {
+                document.getElementById('subtitles-track').classList.toggle('show-times', e.target.checked);
+                if (parsedSubtitles.length) renderSubtitlesFrame(true);
             });
 
             document.getElementById('debug-seek-apply').addEventListener('click', applySeek);
             document.getElementById('debug-seek-cancel').addEventListener('click', closeSeekModal);
 
+            document.getElementById('debug-quotes-checkbox').addEventListener('change', (e) => {
+                quotesRotationEnabled = e.target.checked;
+                ['creator-top-text', 'creator-lower-text'].forEach((id) => {
+                    const el = document.getElementById(id);
+                    if (quotesRotationEnabled) el.classList.toggle('is-clickable', new Set(el._textList || []).size > 1);
+                    scheduleCreatorTextRotation(el); // при выключении только сбрасывает таймер
+                });
+            });
+
+            document.getElementById('debug-creator-checkbox').addEventListener('change', (e) => {
+                // на стартовом экране плашка ещё не показана, состояние применится при входе
+                if (!startScreen.classList.contains('hidden')) return;
+                creatorHud.classList.toggle('hidden', !e.target.checked);
+            });
+
+            const quotesWindow = document.getElementById('debug-quotes-window');
+            const quoteFields = [
+                [document.getElementById('debug-quote-top'), document.getElementById('creator-top-text')],
+                [document.getElementById('debug-quote-lower'), document.getElementById('creator-lower-text')]
+            ];
+            function applyCustomQuotes() {
+                {
+                    const autoCheckbox = document.getElementById('debug-quotes-checkbox');
+                    autoCheckbox.checked = false;
+                    autoCheckbox.dispatchEvent(new Event('change'));
+                    quoteFields.forEach(([input, el]) => {
+                        if (typeof gsap !== 'undefined') {
+                            gsap.killTweensOf(el);
+                            gsap.set(el, { opacity: 1, y: 0 });
+                        }
+                        el._isAnimating = false;
+                        el.textContent = input.value.trim();
+                        // клик по своей цитате вернёт одну из цитат конфига
+                        el.classList.toggle('is-clickable', (el._textList || []).length > 0);
+                    });
+                }
+                quotesWindow.classList.remove('open');
+            }
+            document.getElementById('debug-custom-quotes-btn').addEventListener('click', () => {
+                quoteFields.forEach(([input]) => { input.value = ''; });
+                debugSeekModal.scrollTop = 0;
+                quotesWindow.classList.add('open');
+                quoteFields[0][0].focus();
+            });
+            document.getElementById('debug-quotes-apply').addEventListener('click', applyCustomQuotes);
+            document.getElementById('debug-quotes-cancel').addEventListener('click', () => quotesWindow.classList.remove('open'));
+            // клавиши из окна не доходят до плеера и консоли, чтобы можно было печатать «ё»
+            quotesWindow.addEventListener('keydown', (e) => {
+                e.stopPropagation();
+                if (e.key === 'Escape') quotesWindow.classList.remove('open');
+                if (e.key === 'Enter' && e.target.tagName === 'INPUT') applyCustomQuotes();
+            });
+
             document.getElementById('debug-subs-checkbox').addEventListener('change', (e) => {
-                subsEnabled = !e.target.checked;
+                subsEnabled = e.target.checked;
                 if (!subsEnabled) {
                     stopSubsChecker(true);
                 } else if (isPlaying) {
                     startSubsChecker();
                 }
-            });
-
-            debugCreatorCheckbox.addEventListener('change', (e) => {
-                if (!startScreen.classList.contains('hidden')) return;
-                creatorHud.classList.toggle('hidden', e.target.checked);
             });
 
             await preloadInitialAssets();
@@ -5290,6 +5314,8 @@
             creatorSiteIcon.src = cached('assets/creator_site_icon.png');
             buildTrackCarousel();
             setupReady = true;
+            if (loadSavedQueue()) savedToast.classList.add('open');
+            if (location.search) executeMiniConsoleCommand(location.search);
             tryBeginIntro();
         });
     </script>
