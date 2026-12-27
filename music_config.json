@@ -90,7 +90,7 @@
     "bg": "sounds/background__Sati_Akura__I_Really_Want_to_Stay_at_Your_House.mp4",
     "icon": "sounds/icon__Sati_Akura__I_Really_Want_to_Stay_at_Your_House.png",
     "round_icon": 30,
-    "sound_multiplier": 1,
+    "sound_multiplier": 0.5,
     "subtitles": "sounds/lrc/text__Sati_Akura__I_Really_Want_to_Stay_at_Your_House.json"
   },
   {
