@@ -1512,6 +1512,88 @@
                     0 0 44px rgba(124, 0, 255, 0.35));
         }
 
+        #subtitles-overlay.visible .subtitle-line:not(:empty) {
+            pointer-events: auto;
+            cursor: pointer;
+        }
+
+        #subtitles-overlay.visible .subtitle-line:hover {
+            color: #fff;
+            filter: none;
+        }
+
+        #lyrics-close {
+            display: none;
+            position: absolute;
+            top: calc(5% + 12px);
+            right: calc(50% - min(380px, 46%) + 12px);
+            width: 38px;
+            height: 38px;
+            padding: 8px;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(124, 0, 255, .28);
+            cursor: pointer;
+        }
+
+        #subtitles-overlay.lyrics-open {
+            z-index: 30;
+            -webkit-mask-image: none;
+            mask-image: none;
+        }
+
+        #subtitles-overlay.lyrics-open.visible #lyrics-close {
+            display: block;
+            pointer-events: auto;
+        }
+
+        #subtitles-overlay.lyrics-open #subtitles-track {
+            top: 5%;
+            bottom: 3%;
+            width: min(760px, 92%);
+            box-sizing: border-box;
+            padding: 60px 16px;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            scrollbar-width: thin;
+            scrollbar-color: #7c00ff transparent;
+            background: rgba(10, 6, 20, .82);
+            border: 1px solid rgba(124, 0, 255, .45);
+            border-radius: 18px;
+            will-change: auto;
+        }
+
+        #subtitles-overlay.lyrics-open.visible #subtitles-track {
+            pointer-events: auto;
+        }
+
+        #subtitles-overlay.lyrics-open .subtitle-line {
+            flex: none;
+            margin-top: 4px !important;
+            font-size: clamp(18px, 2.6vw, 24px);
+            letter-spacing: .5px;
+            color: rgba(255, 255, 255, .85);
+            transform: none;
+            filter: none;
+        }
+
+        #subtitles-overlay.lyrics-open .subtitle-line:empty {
+            min-height: 20px;
+        }
+
+        #subtitles-overlay.lyrics-open .subtitle-line.is-past {
+            color: rgba(255, 255, 255, .65);
+        }
+
+        #subtitles-overlay.lyrics-open .subtitle-line:hover {
+            background: rgba(124, 0, 255, .18);
+        }
+
+        #subtitles-overlay.lyrics-open .subtitle-line.is-active {
+            color: #fff;
+            background: rgba(124, 0, 255, .35);
+        }
+
         .load-ring {
             position: absolute;
             top: 50%;
@@ -1981,6 +2063,7 @@
             z-index: 41;
         }
 
+        #queue-menu button,
         #more-menu button {
             display: flex;
             align-items: center;
@@ -1996,10 +2079,12 @@
             cursor: pointer;
         }
 
+        #queue-menu button:hover,
         #more-menu button:hover {
             background: rgba(124, 0, 255, .28);
         }
 
+        #queue-menu span,
         #more-menu span {
             flex: 1;
         }
@@ -2046,8 +2131,7 @@
         }
 
         #menu-btn:hover path,
-        #mini-back-btn:hover path,
-        #mm-back:hover path {
+        #mini-back-btn:hover path {
             stroke: #7c00ff;
         }
 
@@ -2384,6 +2468,20 @@
             padding: 10px 14px;
             font-size: 13px;
             white-space: normal;
+        }
+
+        .q-head-actions {
+            display: flex;
+            gap: 4px;
+        }
+
+        #queue-menu {
+            position: absolute;
+            top: 48px;
+            right: 14px;
+            width: 270px;
+            padding: 6px;
+            z-index: 41;
         }
 
         .q-head {
@@ -2733,15 +2831,14 @@
                     </svg><span>Повтор очереди</span><svg class="q-ico q-check" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M5 12.5l4.5 4.5L19 7.5" />
                     </svg></button>
-                <button type="button" id="mm-back" title="Открыть меню выбора треков"><svg class="q-ico"
-                        viewBox="0 0 24 24" aria-hidden="true" style="stroke:url(#player-icon-grad)">
-                        <path d="M9.5 4L4 9.5L9.5 15" />
-                        <path d="M4 9.5H14.5C17.8 9.5 20.5 12.2 20.5 15.5C20.5 18.8 17.8 21 14.5 21H10" />
-                    </svg><span>Вернуться к выбору музыки</span></button>
-                <button type="button" id="mm-queue" class="toggle" title="Самому составлять порядок треков"><svg
+                <button type="button" id="mm-queue" class="toggle" role="menuitemcheckbox" title="Самому составлять порядок треков"><svg
                         class="q-ico" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M3 6h12M3 12h12M3 18h8M18 14v7M14.5 17.5h7" />
-                    </svg><span>Включить свою очередь</span></button>
+                        <path d="M7 4h10M5 7.5h14M4 11h16v9H4zM10 13l4.5 2.5L10 18z" />
+                    </svg><span>Своя очередь</span><svg class="q-ico q-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></button>
+                <button type="button" id="mm-lyrics" title="Показать весь текст песни"><svg class="q-ico"
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 6h14M5 10h10M5 14h14M5 18h8" />
+                    </svg><span>Открыть текст песни</span></button>
                 <button type="button" id="mm-close" title="Закрыть это меню"><svg class="q-ico" viewBox="0 0 24 24"
                         aria-hidden="true">
                         <path d="M6 6l12 12M18 6L6 18" />
@@ -2867,14 +2964,25 @@
     </svg>
     <button type="button" id="queue-btn" class="q-pop toggle" title="Показать очередь треков"
         aria-label="Очередь треков" aria-expanded="false"><svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 6h12M3 12h12M3 18h8M18 14v7M14.5 17.5h7" />
+            <path d="M7 4h10M5 7.5h14M4 11h16v9H4zM10 13l4.5 2.5L10 18z" />
         </svg></button>
     <div id="queue-note" class="q-pop" role="status" title="Нажмите, чтобы убрать"></div>
     <aside id="queue-panel" class="q-pop" aria-label="Очередь треков">
-        <div class="q-head">Очередь<button type="button" class="q-btn" id="queue-close" title="Закрыть очередь"><svg
+        <div class="q-head">Очередь<div class="q-head-actions"><button type="button" class="q-btn" id="queue-more"
+                    title="Действия с очередью" aria-label="Действия с очередью" aria-expanded="false"><svg
+                    class="q-ico" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 5h.01M12 12h.01M12 19h.01" />
+                </svg></button><button type="button" class="q-btn" id="queue-close" title="Закрыть очередь"><svg
                     class="q-ico" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M6 6l12 12M18 6L6 18" />
-                </svg></button></div>
+                </svg></button></div></div>
+        <div id="queue-menu" class="q-pop">
+            <button type="button" id="qm-repeat" class="toggle" role="menuitemcheckbox"><svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3l3 3-3 3M4 11V9a3 3 0 013-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 01-3 3H4" /></svg><span>Повтор воспроизведения</span><svg class="q-ico q-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></button>
+            <button type="button" id="qm-auto" class="toggle" role="menuitemcheckbox"><svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l10 7-10 7zM19 5v14" /></svg><span>Переход к следующему</span><svg class="q-ico q-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></button>
+            <button type="button" id="qm-loop" class="toggle" role="menuitemcheckbox"><svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0113.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 01-13.7 5.6L4 15M4 20v-5h5" /></svg><span>Повтор очереди</span><svg class="q-ico q-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></button>
+            <button type="button" id="qm-clear"><svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5" /></svg><span>Очистить очередь</span></button>
+            <button type="button" id="qm-close" title="Закрыть это меню"><svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg><span>Закрыть</span></button>
+        </div>
         <ul id="queue-list"></ul>
         <p id="queue-hint" hidden>Вы можете добавить в очередь другие треки в меню</p>
         <div id="restore-toast" class="q-pop" role="status">
@@ -2943,6 +3051,10 @@
 
     <div id="subtitles-overlay">
         <div id="subtitles-track"></div>
+        <button type="button" id="lyrics-close" title="Вернуть обычные субтитры" aria-label="Закрыть текст песни"><svg
+                class="q-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" />
+            </svg></button>
     </div>
 
     <audio id="music-player-1" preload="auto"></audio>
@@ -4653,6 +4765,7 @@
             function openTrackSelector(focusCoord = currentTrackCoord) {
                 if (!trackColumns.length) return;
                 selectorOpen = true;
+                setLyrics(false);
                 document.getElementById('more-menu').classList.remove('open');
                 const clampedCol = Math.max(0, Math.min(trackColumns.length - 1, focusCoord.col));
                 const maxVisibleRow = Math.max(0, getVisibleRowsCount(clampedCol) - 1);
@@ -4746,6 +4859,89 @@
             let currentTrackOffsetY = 0;
             let hasInitialOffset = false;
             let subsEnabled = true;
+            let lyricsOpen = false;
+            let lyricsIdx = null;
+            let lyricsHoldUntil = 0;
+
+            function scrollLyrics(idx, force) {
+                if (!force && (idx === lyricsIdx || Date.now() < lyricsHoldUntil)) return;
+                lyricsIdx = idx;
+                const el = parsedSubtitles[Math.max(0, idx)].el;
+                subsTrackEl.scrollTo({
+                    top: el.offsetTop - (subsTrackEl.clientHeight - el.offsetHeight) / 2,
+                    behavior: 'smooth'
+                });
+            }
+
+            let lyricsAnims = [];
+            let lyricsClosing = false;
+
+            function slideLyrics(open) {
+                lyricsAnims.forEach((anim) => anim.cancel());
+                const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450;
+                lyricsAnims = [subsTrackEl, document.getElementById('lyrics-close')].map((el) => el.animate(
+                    [{ translate: '0 -100vh' }, { translate: '0 0' }],
+                    { duration, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', direction: open ? 'normal' : 'reverse', fill: 'forwards' }
+                ));
+            }
+
+            function setLyrics(open, instant = false) {
+                if (open && lyricsOpen && lyricsClosing) {
+                    lyricsClosing = false;
+                    slideLyrics(true);
+                    return;
+                }
+                if (open === lyricsOpen) return;
+                if (!open && !instant) {
+                    if (lyricsClosing) return;
+                    lyricsClosing = true;
+                    slideLyrics(false);
+                    lyricsAnims[0].onfinish = () => setLyrics(false, true);
+                    return;
+                }
+                if (open) {
+                    buildSubtitlesDOM(getCurrentTrack());
+                    if (!subsEnabled || !parsedSubtitles.length) {
+                        showModeToast('Текст песни недоступен');
+                        return;
+                    }
+                } else {
+                    lyricsClosing = false;
+                    lyricsAnims.forEach((anim) => anim.cancel());
+                    subsTrackEl.scrollTop = 0;
+                }
+                lyricsOpen = open;
+                document.getElementById('mm-lyrics').hidden = open;
+                lyricsHoldUntil = 0;
+                hasInitialOffset = false;
+                subsOverlayEl.classList.toggle('lyrics-open', open);
+                if (open) subsTrackEl.style.transform = 'translate3d(-50%, 0, 0)';
+                renderSubtitlesFrame(true);
+                if (open) slideLyrics(true);
+            }
+
+            ['wheel', 'touchstart', 'touchmove', 'pointerdown'].forEach((type) => {
+                subsTrackEl.addEventListener(type, () => {
+                    if (lyricsOpen) lyricsHoldUntil = Date.now() + 4000;
+                }, { passive: true });
+            });
+
+            subsTrackEl.addEventListener('click', (e) => {
+                const line = e.target.closest('.subtitle-line');
+                if (!line || !line.textContent.trim()) return;
+                lyricsHoldUntil = 0;
+                activeAudio.currentTime = Number(line.dataset.time);
+            });
+
+            document.getElementById('lyrics-close').addEventListener('click', () => setLyrics(false));
+            document.getElementById('mm-lyrics').addEventListener('click', () => {
+                const menu = document.getElementById('more-menu');
+                menu.style.transition = 'none';
+                setMenu(false);
+                void menu.offsetWidth;
+                menu.style.transition = '';
+                setLyrics(true);
+            });
 
             function buildGlowValue(glowColor) {
                 if (typeof glowColor === 'string' && glowColor.trim().toLowerCase() === 'none') {
@@ -4842,6 +5038,7 @@
 
                 const items = parseTrackSubtitles(track);
                 if (!items.length) {
+                    setLyrics(false, true);
                     subsOverlayEl.classList.remove('visible');
                     return;
                 }
@@ -4928,10 +5125,15 @@
                     currentTime >= firstTime - SUBS_LEAD_IN &&
                     currentTime <= lastTime + SUBS_TAIL_DURATION;
 
-                subsOverlayEl.classList.toggle('visible', isWithinWindow);
+                subsOverlayEl.classList.toggle('visible', lyricsOpen || isWithinWindow);
 
                 const idx = findSubtitleIndexAtTime(currentTime);
                 updateActiveSubtitleClasses(idx, currentTime);
+
+                if (lyricsOpen) {
+                    scrollLyrics(idx, instant);
+                    return;
+                }
 
                 const overlayHeight = subsOverlayEl.clientHeight || (window.innerHeight - 175);
                 const centerAnchor = overlayHeight * 0.5;
@@ -5465,7 +5667,12 @@
                 moreMenu.classList.toggle('open', open);
                 moreBtn.setAttribute('aria-expanded', open);
             }
+            function setQueueMenu(open) {
+                $('queue-menu').classList.toggle('open', open);
+                $('queue-more').setAttribute('aria-expanded', open);
+            }
             function setPanel(open) {
+                if (!open) setQueueMenu(false);
                 queuePanel.classList.toggle('open', open);
                 document.body.classList.toggle('queue-open', open);
                 queueBtn.setAttribute('aria-expanded', open);
@@ -5477,8 +5684,9 @@
                 $('mm-queue').setAttribute('aria-checked', queueOn);
                 $('mm-loop').setAttribute('aria-checked', loopQueue);
                 $('mm-loop').hidden = !queueOn;
-                $('mm-queue').querySelector('span').textContent = queueOn ? 'Выключить свою очередь' : 'Включить свою очередь';
-                $('mm-queue').title = queueOn ? 'Вернуться к обычному порядку треков' : 'Самому составлять порядок треков';
+                $('qm-repeat').setAttribute('aria-checked', playMode === 'repeat');
+                $('qm-auto').setAttribute('aria-checked', playMode === 'auto');
+                $('qm-loop').setAttribute('aria-checked', loopQueue);
             }
             function toggleMode(mode, name) {
                 playMode = playMode === mode ? 'none' : mode;
@@ -5765,6 +5973,20 @@
             $('qt-close').addEventListener('click', () => queueToast.classList.remove('open'));
 
             moreBtn.addEventListener('click', () => { moreBtn.blur(); setMenu(!moreMenu.classList.contains('open')); });
+            $('queue-more').addEventListener('click', () => {
+                $('queue-more').blur();
+                setQueueMenu(!$('queue-menu').classList.contains('open'));
+            });
+            $('qm-loop').addEventListener('click', () => $('mm-loop').click());
+            $('qm-repeat').addEventListener('click', () => $('mm-repeat').click());
+            $('qm-auto').addEventListener('click', () => $('mm-auto').click());
+            $('qm-close').addEventListener('click', () => setQueueMenu(false));
+            $('qm-clear').addEventListener('click', () => {
+                if (queueOn) toggleQueue();
+                try { localStorage.removeItem(QUEUE_KEY); } catch (err) { }
+                showQueueNote('Очередь очищена');
+            });
+            $('queue-menu').addEventListener('click', (e) => e.target.closest('button')?.blur());
             $('mm-repeat').addEventListener('click', () => toggleMode('repeat', 'Повтор воспроизведения'));
             $('mm-auto').addEventListener('click', () => toggleMode('auto', 'Переход к следующему'));
             $('mm-loop').addEventListener('click', () => {
@@ -5773,7 +5995,6 @@
                 syncModeUI();
                 showModeToast(`Повтор очереди: ${loopQueue ? 'включено' : 'выключено'}`);
             });
-            $('mm-back').addEventListener('click', () => { setMenu(false); menuBtn.click(); });
             $('mm-queue').addEventListener('click', toggleQueue);
             $('mm-close').addEventListener('click', () => setMenu(false));
             moreMenu.addEventListener('click', (e) => e.target.closest('button')?.blur());
@@ -5781,13 +6002,16 @@
             $('queue-close').addEventListener('click', () => setPanel(false));
             document.addEventListener('pointerdown', (e) => {
                 if (!moreMenu.contains(e.target) && !moreBtn.contains(e.target)) setMenu(false);
+                if (!$('queue-menu').contains(e.target) && !$('queue-more').contains(e.target)) setQueueMenu(false);
             }, true);
             document.addEventListener('keydown', (e) => {
                 if (e.key !== 'Escape') return;
                 const menuOpen = moreMenu.classList.contains('open');
                 if (!menuOpen && !queuePanel.classList.contains('open')) return;
                 e.stopImmediatePropagation();
-                if (menuOpen) setMenu(false); else setPanel(false);
+                if (menuOpen) setMenu(false);
+                else if ($('queue-menu').classList.contains('open')) setQueueMenu(false);
+                else setPanel(false);
             }, true);
             syncModeUI();
 
